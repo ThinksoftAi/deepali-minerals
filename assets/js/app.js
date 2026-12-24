@@ -490,7 +490,7 @@
                       <div class="mega-menu-spotlight-card">
                         <div>
                           <span class="mega-spotlight-badge">INDUSTRIAL MATERIALS PORTFOLIO</span>
-                          <h4 class="mega-spotlight-title">All 22 Minerals &amp; Materials</h4>
+                          <h4 class="mega-spotlight-title">Industrial Minerals Portfolio</h4>
                           <ul class="dm-bullet-list dm-bullet-list--compact" style="margin-bottom: 1.15rem;">
                             <li>Verified industrial mineral powders, chemicals, and granular grades.</li>
                             <li>ISO 9001:2015 &amp; ISO 14001:2015 certified trading operations.</li>
@@ -529,7 +529,7 @@
                   <a href="${industriesUrl}?industry=agriculture-allied" class="dropdown-item">Agriculture &amp; Allied</a>
                   <a href="${industriesUrl}?industry=detergents-household" class="dropdown-item">Soaps &amp; Detergents</a>
                   <a href="${industriesUrl}" class="dropdown-item-all" style="grid-column: 1 / -1; font-weight: 700; color: #1769AA; border-top: 1px solid #E2E5E9; padding-top: 0.5rem; margin-top: 0.25rem;">
-                    View All 18 Industries &rarr;
+                    View All Industries &rarr;
                   </a>
                 </div>
               </div>
@@ -561,7 +561,7 @@
 
           <!-- Products Accordion -->
           <button type="button" class="mobile-nav-toggle-btn" id="mobile-products-toggle" aria-expanded="false">
-            <span>Products (All 22 Materials)</span>
+            <span>Products</span>
             <span class="mobile-toggle-arrow" id="mobile-products-arrow">&darr;</span>
           </button>
 
@@ -575,12 +575,12 @@
             <h4>Grains &amp; Materials</h4>
             ${grains.map(p => `<a href="${productUrl(p)}">${esc(p.name)}</a>`).join('')}
 
-            <a href="${productsUrl}" style="font-weight: 700; color: #1769AA; margin-top: 0.5rem; display: block;">View All 22 Products &rarr;</a>
+            <a href="${productsUrl}" style="font-weight: 700; color: #1769AA; margin-top: 0.5rem; display: block;">View All Products &rarr;</a>
           </div>
 
           <!-- Industries Accordion -->
           <button type="button" class="mobile-nav-toggle-btn" id="mobile-industries-toggle" aria-expanded="false">
-            <span>Industries (18 Sectors)</span>
+            <span>Industries</span>
             <span class="mobile-toggle-arrow" id="mobile-industries-arrow">&darr;</span>
           </button>
 
@@ -595,7 +595,7 @@
             <a href="${industriesUrl}?industry=foundry-industrial">Foundry &amp; Industrial</a>
             <a href="${industriesUrl}?industry=agriculture-allied">Agriculture &amp; Allied</a>
             <a href="${industriesUrl}?industry=detergents-household">Soaps &amp; Detergents</a>
-            <a href="${industriesUrl}" style="font-weight: 700; color: #1769AA; margin-top: 0.5rem; display: block;">View All 18 Industries &rarr;</a>
+            <a href="${industriesUrl}" style="font-weight: 700; color: #1769AA; margin-top: 0.5rem; display: block;">View All Industries &rarr;</a>
           </div>
 
           <a href="${root}/#quality">Quality</a>
@@ -1071,7 +1071,7 @@
               <a href="${root}/product.html?product=titanium-dioxide">Titanium Di Oxide</a>
               <a href="${root}/product.html?product=quartz-sand">Quartz Sand</a>
               <a href="${root}/product.html?product=starch">Starch</a>
-              <a href="${productsUrl}" class="footer-accent-link">View All 22 Products &rarr;</a>
+              <a href="${productsUrl}" class="footer-accent-link">View All Products &rarr;</a>
             </div>
           </div>
 
@@ -1090,7 +1090,7 @@
               <a href="${industriesUrl}?industry=agriculture-allied">Agriculture &amp; Allied</a>
               <a href="${industriesUrl}?industry=detergents-household">Soaps &amp; Detergents</a>
               <a href="${industriesUrl}?industry=wall-putty-nc-putty">Wall Putty &amp; NC Putty</a>
-              <a href="${industriesUrl}" class="footer-accent-link">Explore All 18 Industries &rarr;</a>
+              <a href="${industriesUrl}" class="footer-accent-link">Explore All Industries &rarr;</a>
             </div>
           </div>
 
@@ -1529,7 +1529,7 @@
           <span class="dm-mineral-hero-kicker">DEEPALI MINERALS &middot; ESTABLISHED 2004 &middot; NEW DELHI</span>
           <h1 class="dm-mineral-hero-title">INDUSTRIAL MINERALS</h1>
           <p class="dm-mineral-hero-lead">
-            Explore our range of 22 industrial minerals for diverse manufacturing requirements.
+            Explore our range of industrial minerals for diverse manufacturing requirements.
           </p>
           <div class="dm-mineral-hero-actions">
             <a href="#portfolio" class="dm-hero-btn-primary">Explore Products</a>
@@ -1547,15 +1547,7 @@
         <div class="shell dm-benchmark-grid">
           <div class="dm-benchmark-item">
             <div class="dm-benchmark-val">Since 2004</div>
-            <div class="dm-benchmark-lbl">Over two decades in industrial mineral trading</div>
-          </div>
-          <div class="dm-benchmark-item">
-            <div class="dm-benchmark-val">22 Materials</div>
-            <div class="dm-benchmark-lbl">Mineral powders, chemicals &amp; granular aggregates</div>
-          </div>
-          <div class="dm-benchmark-item">
-            <div class="dm-benchmark-val">18 Sectors</div>
-            <div class="dm-benchmark-lbl">Verified manufacturing &amp; industrial applications</div>
+            <div class="dm-benchmark-lbl">Over two decades in industrial mineral supply</div>
           </div>
           <div class="dm-benchmark-item">
             <div class="dm-benchmark-val">ISO 9001 &amp; 14001</div>
@@ -1590,9 +1582,7 @@
               Established in 2004 and led by CEO Mr. Neeraj Monga, Deepali Minerals is a Delhi-based B2B supplier of industrial minerals and pulverized mineral powders serving diverse manufacturing sectors across India.
             </p>
             <ul class="dm-bullet-list" style="margin-bottom: 1.75rem;">
-              <li><strong>22 Industrial Minerals:</strong> Comprehensive catalogue of mineral powders, functional extenders, and graded aggregates.</li>
-              <li><strong>Certified Systems:</strong> ISO 9001:2015 and ISO 14001:2015 certified for trading of mineral and chemical products.</li>
-              <li><strong>Multi-Region Sourcing:</strong> Established supply partnerships across Rajasthan, Gujarat, and regional industrial hubs.</li>
+              <li><strong>Certified Systems:</strong> ISO 9001:2015 and ISO 14001:2015 certified.</li>
               <li><strong>Responsive Commercial Desk:</strong> Coordinated warehousing, sample support, and dispatch from Lawrence Road, New Delhi.</li>
             </ul>
             <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center;">
@@ -1604,14 +1594,14 @@
       </section>
 
       <!-- ====================================================================
-           D. OUR INDUSTRIAL MINERALS (ALL 22 PRODUCTS)
+           D. OUR INDUSTRIAL MINERALS
            ==================================================================== -->
       <section class="dm-band-offwhite" id="portfolio">
         <div id="materials" style="scroll-margin-top: 90px;"></div>
         <div class="shell">
           <div class="section-head" style="margin-bottom: 1.75rem; align-items: flex-end;">
             <div>
-              <span class="dm-section-kicker">PRODUCT PORTFOLIO &middot; 22 INDUSTRIAL MINERALS</span>
+              <span class="dm-section-kicker">PRODUCT PORTFOLIO &middot; INDUSTRIAL MINERALS</span>
               <h2 class="dm-section-heading">OUR INDUSTRIAL MINERALS</h2>
             </div>
             <a href="${productsUrl}" class="text-link" style="color: #1769AA; font-weight: 700;">View All Products &rarr;</a>
@@ -1619,7 +1609,7 @@
 
           <!-- Category Filter Tabs -->
           <div class="product-showcase-tabs">
-            <button type="button" class="showcase-tab-btn is-active" data-filter="all">All Products (${allProducts.length})</button>
+            <button type="button" class="showcase-tab-btn is-active" data-filter="all">All Products</button>
             <button type="button" class="showcase-tab-btn" data-filter="minerals">Minerals &amp; Powders (${mineralsCount})</button>
             <button type="button" class="showcase-tab-btn" data-filter="chemicals">Functional Chemicals (${chemicalsCount})</button>
             <button type="button" class="showcase-tab-btn" data-filter="grains">Grains &amp; Aggregates (${grainsCount})</button>
@@ -1652,14 +1642,14 @@
         <div class="shell">
           <div class="section-head" style="margin-bottom: 2rem; align-items: flex-end;">
             <div>
-              <span class="dm-section-kicker">INDUSTRIAL APPLICATIONS &middot; 18 SECTORS</span>
+              <span class="dm-section-kicker">INDUSTRIAL APPLICATIONS</span>
               <h2 class="dm-section-heading">Industries We Serve</h2>
               <p class="dm-section-sub">
                 Tailored mineral grades and functional additives supplied across major manufacturing and compounding sectors.
               </p>
             </div>
             <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 0.6rem;">
-              <a href="${industriesUrl}" class="text-link" style="color: #1769AA; font-weight: 700;">View All 18 Industries &rarr;</a>
+              <a href="${industriesUrl}" class="text-link" style="color: #1769AA; font-weight: 700;">View All Industries &rarr;</a>
               <button type="button" class="hero-visual-btn hero-visual-btn-restore" data-hero-toggle-global>Restore All Original Visuals</button>
             </div>
           </div>
@@ -1690,7 +1680,7 @@
           </div>
 
           <div style="margin-top: 2.25rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
-            <a href="${industriesUrl}" class="button" style="padding: 0.82rem 1.65rem; font-size: 0.86rem;">Explore All 18 Industries &rarr;</a>
+            <a href="${industriesUrl}" class="button" style="padding: 0.82rem 1.65rem; font-size: 0.86rem;">Explore All Industries &rarr;</a>
             <a href="${productsUrl}" class="text-link" style="color: #1769AA; font-weight: 700;">Browse Product Catalogue &rarr;</a>
           </div>
         </div>
@@ -1705,13 +1695,13 @@
             <span class="dm-section-kicker">QUALITY &amp; ASSURANCE</span>
             <h2 class="dm-section-heading">Consistent Sourcing &amp; Quality Processes</h2>
             <p class="dm-section-sub" style="margin-bottom: 1.5rem;">
-              Deepali Minerals operates under audited ISO 9001:2015 and ISO 14001:2015 management systems covering the trading of mineral and chemical products.
+              Deepali Minerals operates under audited ISO 9001:2015 and ISO 14001:2015 management systems.
             </p>
 
             <ul class="dm-bullet-list" style="margin-bottom: 1.75rem;">
-              <li><strong>Quality Checks:</strong> Material screening for particle fineness, optical brightness, moisture limits, and grade consistency.</li>
-              <li><strong>Product Inspection:</strong> Pre-dispatch verification of bag weight, clean lot separation, and moisture-barrier packaging integrity.</li>
-              <li><strong>Sourcing Standards:</strong> Multi-region supplier linkages across established mineral belts to reduce supply disruption risks.</li>
+              <li><strong>Quality Checks:</strong> Material screening for particle fineness, optical brightness, and grade consistency.</li>
+              <li><strong>Product Inspection:</strong> Pre-dispatch verification of bag weight, clean lot separation, and protective packaging integrity.</li>
+              <li><strong>Sourcing Standards:</strong> Reliable supplier linkages ensuring consistent material availability.</li>
               <li><strong>Technical Documentation:</strong> Batch Certificates of Analysis (COA), Technical Data Sheets (TDS), and MSDS shared on request.</li>
               <li><strong>Audited Management Systems:</strong> Active ISO 9001:2015 (QMS) and ISO 14001:2015 (EMS) certifications subject to annual surveillance audits.</li>
             </ul>
@@ -1863,7 +1853,7 @@
               <span class="dm-why-num">01 / PORTFOLIO</span>
               <h3>Diverse Product Range</h3>
               <ul class="dm-bullet-list">
-                <li>22 industrial minerals, functional chemicals, and granular aggregates under one roof.</li>
+                <li>Industrial minerals, functional chemicals, and granular aggregates under one roof.</li>
                 <li>Suitable for paints, plastics, rubber, ceramics, paper, soaps, and construction.</li>
                 <li>Simplifies multi-material procurement with consolidated vendor coordination.</li>
               </ul>
@@ -1996,7 +1986,7 @@
                 <span class="dm-resource-cat">QUALITY DOCUMENTATION</span>
                 <h3>Key Parameters to Check in an Industrial Mineral COA</h3>
                 <ul class="dm-bullet-list dm-bullet-list--compact" style="margin-bottom: 1rem;">
-                  <li>Reviewing brightness, moisture limits, and sieve residue.</li>
+                  <li>Reviewing brightness, particle fineness, and sieve residue.</li>
                   <li>Requesting TDS and MSDS prior to plant trials.</li>
                 </ul>
                 <a href="${root}/about.html#quality" class="dm-resource-link">Read More &rarr;</a>
@@ -2239,7 +2229,7 @@
             </video>
           </div>
           <div class="video-theater-footer">
-            <div>Industrial Minerals &middot; Pulverized Powders &middot; 22 Products</div>
+            <div>Industrial Minerals &middot; Pulverized Powders</div>
             <div style="color: #E9DDC9; font-weight: 700;">ISO 9001:2015 &amp; ISO 14001:2015 CERTIFIED</div>
           </div>
         `;
@@ -2365,7 +2355,7 @@
         dynamicLabel.textContent = 'Select Material';
         dynamicContainer.innerHTML = `
           <select id="discovery-dynamic-select">
-            <option value="">All 22 Catalogue Materials</option>
+            <option value="">All Catalogue Materials</option>
             ${data.products.map(p => `<option value="${esc(p.slug)}">${esc(p.name)} (${esc(p.category)})</option>`).join('')}
           </select>
         `;
@@ -2495,7 +2485,7 @@
             <p style="font-weight: 700; color: var(--ink); margin-bottom: .5rem;">No exact matching materials found for this requirement.</p>
             <p style="font-size: .88rem; color: var(--slate); margin-bottom: 1rem;">Our Lawrence Road commercial desk sources and processes custom industrial mineral grades on request.</p>
             <a href="#rfq" class="button alt" style="margin-right: .5rem;">Submit Custom Quotation</a>
-            <a href="${productsUrl}" class="button">Explore All 22 Materials</a>
+            <a href="${productsUrl}" class="button">Explore All Materials</a>
           </div>
         `;
         resultsSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -2528,7 +2518,7 @@
           criteriaText = p ? p.name : 'All Catalogue Materials';
         } else {
           matched = data.products;
-          criteriaText = 'All 22 Catalogue Materials';
+          criteriaText = 'All Catalogue Materials';
         }
       } else if (q === 'manufacturing' || q === 'industry') {
         if (val) {
@@ -2790,7 +2780,7 @@
               <span style="color: #252F3D; font-weight: 700;">${esc(ind.name)}</span>
             </div>
             <a href="${industriesUrl}" class="industry-back-all-btn">
-              &larr; View All 18 Industries
+              &larr; View All Industries
             </a>
           </div>
 
@@ -2961,7 +2951,7 @@
                 <li><strong>Sourcing Network:</strong> Established quarry partnerships across Rajasthan and Gujarat.</li>
                 <li><strong>Quality Checks:</strong> Particle fineness, whiteness, and batch suitability reviewed per order.</li>
                 <li><strong>Commercial Coordination:</strong> Managed from Lawrence Road, Keshav Puram, New Delhi.</li>
-                <li><strong>Certified Systems:</strong> ISO 9001:2015 &amp; ISO 14001:2015 (Trading of Mineral &amp; Chemical Products).</li>
+                <li><strong>Certified Systems:</strong> ISO 9001:2015 &amp; ISO 14001:2015 certified.</li>
               </ul>
             </div>
           </div>
@@ -3042,7 +3032,7 @@
   function renderIndustryDiscoveryHub(mainEl, allIndustries) {
     updateSeoMeta({
       title: 'Industries & Manufacturing Applications | Deepali Minerals',
-      description: 'Explore all 18 manufacturing sectors and discover verified industrial minerals, pulverized extenders, and compounding chemicals from Deepali Minerals.',
+      description: 'Explore our manufacturing sectors and discover verified industrial minerals, pulverized extenders, and compounding chemicals from Deepali Minerals.',
       canonical: 'https://www.deepaliminerals.com/industries/',
       ogType: 'website',
       ogImage: 'https://www.deepaliminerals.com/assets/images/brand/logo.png'
@@ -3059,25 +3049,17 @@
         <div class="shell">
           <span class="industry-hub-badge">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 14 14"/></svg>
-            <span>Application Directory &middot; 18 Manufacturing Sectors</span>
+            <span>Application Directory &middot; Manufacturing Sectors</span>
           </span>
 
           <h1 class="industry-hub-title">Industries We Serve</h1>
           <ul class="dm-bullet-list" style="max-width: 64ch; margin: 0 0 1.75rem;">
-            <li>Browse 18 verified manufacturing sectors mapped directly to our 22 catalogued industrial minerals.</li>
+            <li>Browse verified manufacturing sectors mapped directly to our catalogued industrial minerals.</li>
             <li>Compare compounding roles, key application areas, and relevant grades for each industrial sector.</li>
             <li>Submit sector-specific quotations or sample inquiries directly to our New Delhi commercial desk.</li>
           </ul>
 
           <div class="industry-hub-stats">
-            <div class="industry-hub-stat">
-              <div class="industry-hub-stat-num">18</div>
-              <div class="industry-hub-stat-lbl">Manufacturing Sectors</div>
-            </div>
-            <div class="industry-hub-stat">
-              <div class="industry-hub-stat-num">22</div>
-              <div class="industry-hub-stat-lbl">Verified Mineral Products</div>
-            </div>
             <div class="industry-hub-stat">
               <div class="industry-hub-stat-num">Custom</div>
               <div class="industry-hub-stat-lbl">Particle Fineness Grading</div>
@@ -3092,7 +3074,7 @@
             pageKey: 'industries-hub',
             imgSrc: `${root}/assets/images/industries/industries-hub-hero.webp`,
             alt: 'Industrial Manufacturing Sectors Supplied by Deepali Minerals',
-            caption: 'Directory Visual · 18 Manufacturing Sectors'
+            caption: 'Directory Visual · Manufacturing Sectors'
           })}
         </div>
       </section>
@@ -3103,14 +3085,14 @@
           <div class="industry-discovery-bar">
             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.25rem;">
               <div style="flex: 1; min-width: 280px;">
-                <label for="canonical-industry-search" style="display: block; font: 700 0.72rem var(--mono); text-transform: uppercase; color: #526071; margin-bottom: 0.35rem;">Search All 18 Manufacturing Sectors:</label>
+                <label for="canonical-industry-search" style="display: block; font: 700 0.72rem var(--mono); text-transform: uppercase; color: #526071; margin-bottom: 0.35rem;">Search Manufacturing Sectors:</label>
                 <div class="industry-search-input-wrap">
                   <svg class="industry-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
                   <input id="canonical-industry-search" type="search" class="industry-search-input" placeholder="Type an industry or mineral (e.g., Paints, Rubber, Putty, Cattle Feed, Talc, Calcite, Foundry)..." />
                 </div>
               </div>
               <div style="font: 600 0.8rem var(--mono); color: #526071;">
-                Showing <span id="visible-sector-count" style="font-weight: 800; color: #252F3D;">${allIndustries.length}</span> of ${allIndustries.length} Sectors
+                <span id="visible-sector-count" style="font-weight: 800; color: #252F3D;">All Sectors</span>
               </div>
             </div>
 
@@ -3119,7 +3101,7 @@
               <span style="display: block; font: 700 0.7rem var(--mono); color: #526071; text-transform: uppercase;">Filter by Sector Group:</span>
               <div class="dm-visual-filter-grid--groups">
                 ${[
-                  { group: 'all', label: 'All Sectors (18)', img: 'industries-hub-hero.webp' },
+                  { group: 'all', label: 'All Sectors', img: 'industries-hub-hero.webp' },
                   { group: 'coatings', label: 'Coatings & Construction (4)', img: 'paints-coatings.webp' },
                   { group: 'polymers', label: 'Polymers & Rubber (3)', img: 'plastics-polymers.webp' },
                   { group: 'ceramics', label: 'Ceramics & Foundry (2)', img: 'ceramics.webp' },
@@ -3137,7 +3119,7 @@
             </div>
           </div>
 
-          <!-- 3. 18 CANONICAL INDUSTRY CARDS GRID -->
+          <!-- 3. CANONICAL INDUSTRY CARDS GRID -->
           <div class="canonical-industry-grid" id="canonical-industry-cards-container">
             ${allIndustries.map((ind, idx) => {
               const waUrl = `https://wa.me/${(data.company.whatsappNumber || '919810516065').replace(/[^0-9]/g, '')}?text=${encodeURIComponent(ind.whatsappPrefill || `Hello Deepali Minerals, I would like to enquire about mineral materials for ${ind.name}.`)}`;
@@ -3163,7 +3145,7 @@
                       <div class="canonical-card-icon-box">
                         ${getIndustryIconSvg(ind.slug, 20)}
                       </div>
-                      <span class="canonical-card-index">SECTOR ${String(idx + 1).padStart(2, '0')} / 18</span>
+                      <span class="canonical-card-index">SECTOR ${String(idx + 1).padStart(2, '0')}</span>
                     </div>
 
                     <span class="canonical-card-badge">${esc(ind.badge)}</span>
@@ -3279,7 +3261,9 @@
         }
       });
 
-      if (countEl) countEl.textContent = visible;
+      if (countEl) {
+        countEl.textContent = (!query && activeGroup === 'all') ? 'All Sectors' : `${visible} Matching ${visible === 1 ? 'Sector' : 'Sectors'}`;
+      }
     }
 
     if (searchInput) {
@@ -3366,7 +3350,7 @@
     // Set SEO Meta & Structured Breadcrumbs
     updateSeoMeta({
       title: 'Industrial Minerals & Chemicals Master Catalogue | Deepali Minerals',
-      description: 'Explore all 22 industrial minerals, pulverized powders, and functional chemicals from Deepali Minerals. Filter by category, manufacturing sector, or application.',
+      description: 'Explore our industrial minerals, pulverized powders, and functional chemicals from Deepali Minerals. Filter by category, manufacturing sector, or application.',
       canonical: 'https://www.deepaliminerals.com/products/',
       ogType: 'website',
       ogImage: 'https://www.deepaliminerals.com/assets/images/brand/logo.png'
@@ -3395,15 +3379,13 @@
           </h1>
 
           <ul class="dm-bullet-list" style="max-width: 66ch; margin: 0 0 1.65rem;">
-            <li>Browse all ${data.products.length} catalogued non-metallic mineral powders, functional chemicals, and granular materials.</li>
+            <li>Browse our catalogued non-metallic mineral powders, functional chemicals, and granular materials.</li>
             <li>Filter by material category, compounding application, or manufacturing industry sector.</li>
             <li>Open any product page for verified technical specifications, packaging formats, and quotation requests.</li>
           </ul>
 
           <div style="display: flex; align-items: center; gap: 1.35rem; flex-wrap: wrap; padding-top: 1.15rem; border-top: 1px solid #E2E5E9; font-family: var(--mono); font-size: 0.75rem; color: #526071;">
-            <span><strong style="color: #252F3D;">${data.products.length}</strong> Verified Materials</span>
-            <span style="color: #D8C3A5;">&bull;</span>
-            <span><strong style="color: #252F3D;">18</strong> Industry Sectors</span>
+            <span>Verified Industrial Minerals</span>
             <span style="color: #D8C3A5;">&bull;</span>
             <span>ISO 9001:2015 &amp; ISO 14001:2015 Certified</span>
             <span style="color: #D8C3A5;">&bull;</span>
@@ -3414,7 +3396,7 @@
             pageKey: 'products-catalogue',
             imgSrc: `${root}/assets/images/gallery/hero_industrial_minerals.jpg`,
             alt: 'Industrial Minerals Quarry & Processing Portfolio — Deepali Minerals',
-            caption: 'Catalogue Visual · 22 Industrial Minerals & Materials'
+            caption: 'Catalogue Visual · Industrial Minerals'
           })}
         </div>
       </section>
@@ -3423,7 +3405,7 @@
         <div class="shell">
           <!-- Category Filter Bar (Dynamic Counts) -->
           <div class="filter-bar" id="category-filter-bar" style="margin-bottom: 1.5rem;">
-            <button type="button" class="filter-btn active" data-cat="all">All Materials (${data.products.length})</button>
+            <button type="button" class="filter-btn active" data-cat="all">All Materials</button>
             <button type="button" class="filter-btn" data-cat="Mineral Powders">Mineral Powders (${mineralPowderCount})</button>
             <button type="button" class="filter-btn" data-cat="Functional Chemicals">Functional Chemicals (${functionalChemCount})</button>
             <button type="button" class="filter-btn" data-cat="Grains & Aggregates">Grains &amp; Aggregates (${aggregateCount})</button>
@@ -3432,7 +3414,7 @@
           <!-- Search & Count Bar -->
           <div class="catalogue-top" style="margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; background: #F8F9FA; border: 1px solid #E2E5E9; border-radius: 6px; padding: 1rem 1.25rem;">
             <span class="result-count" style="font-family: var(--mono); font-size: 0.8rem; font-weight: 700; color: #252F3D;">
-              SHOWING <b id="product-count" style="color: #1769AA;">${data.products.length}</b> OF ${data.products.length} MATERIALS
+              SHOWING <b id="product-count" style="color: #1769AA;">ALL</b> MATERIALS
             </span>
             <div style="flex: 1; max-width: 520px; min-width: 280px; position: relative;">
               <input 
@@ -3650,8 +3632,6 @@
     specRows.push(['Micron Size (D50/D97)', formatSpecValue(specs.micron)]);
     specRows.push(['Particle Size Distribution', formatSpecValue(specs.particleSize)]);
     specRows.push(['Whiteness / Brightness %', formatSpecValue(specs.whiteness)]);
-    specRows.push(['Moisture Content %', formatSpecValue(specs.moisture)]);
-    specRows.push(['Bulk Density (g/cm³)', formatSpecValue(specs.bulkDensity)]);
 
     if (specs.ph) {
       specRows.push(['pH Value (Aqueous Slurry)', formatSpecValue(specs.ph)]);
@@ -3696,9 +3676,6 @@
     }
     if (isVerifiedSpecVal(specs.whiteness)) {
       keyFeatureBullets.push(`<strong>Whiteness / Optical Profile:</strong> ${esc(specs.whiteness)}`);
-    }
-    if (isVerifiedSpecVal(specs.moisture)) {
-      keyFeatureBullets.push(`<strong>Moisture Control:</strong> ${esc(specs.moisture)}`);
     }
     if (isVerifiedSpecVal(specs.asbestosStatus)) {
       keyFeatureBullets.push(`<strong>Safety Verification:</strong> ${esc(specs.asbestosStatus)}`);
@@ -3936,7 +3913,7 @@
                   </h3>
                 </div>
                 <a href="${industriesUrl}" class="text-link" style="color: #1769AA; font-weight: 700; font-size: 0.85rem;">
-                  View All 18 Industries &rarr;
+                  View All Industries &rarr;
                 </a>
               </div>
               <div class="dm-visual-industry-grid dm-visual-industry-grid--other">
@@ -4052,7 +4029,7 @@
               <span class="eyebrow" style="color: #80664A;">RELATED MATERIALS</span>
               <h2 class="section-title">Related Products</h2>
             </div>
-            <a class="text-link" href="${productsUrl}">View all ${data.products.length} products &rarr;</a>
+            <a class="text-link" href="${productsUrl}">View all products &rarr;</a>
           </div>
           <div class="product-grid">
             ${relatedProds.map(rel => productCard(rel, industryCtx)).join('')}
@@ -4225,7 +4202,9 @@
       // Render results
       const grid = document.querySelector('#catalogue-grid');
       const countEl = document.querySelector('#product-count');
-      if (countEl) countEl.textContent = filtered.length;
+      if (countEl) {
+        countEl.textContent = (activeCategory === 'all' && activeIndustry === 'all' && !currentSearch) ? 'ALL' : filtered.length;
+      }
 
       if (grid) {
         grid.innerHTML = filtered.length

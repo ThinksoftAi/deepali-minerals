@@ -28,7 +28,7 @@
   };
 
   const categories = [
-    { id: 'industrial-minerals', name: 'Industrial Minerals', description: 'Complete 22-material portfolio of verified industrial minerals and functional compounds.' },
+    { id: 'industrial-minerals', name: 'Industrial Minerals', description: 'Comprehensive portfolio of verified industrial minerals and functional compounds.' },
     { id: 'mineral-powders', name: 'Mineral Powders', description: 'Pulverized & micronized non-metallic mineral powders (Talc, Calcite, Clays, Barytes, etc.).' },
     { id: 'functional-chemicals', name: 'Functional Chemicals', description: 'Mineral compounding additives, activators, and inorganic chemical pigments.' },
     { id: 'grains-aggregates', name: 'Grains & Aggregates', description: 'Granular silica, quartz sand, and marble chips for construction and foundry.' }
@@ -122,7 +122,7 @@
       category: 'Mineral Powders',
       status: 'source-catalogue',
       shortDescription: 'Natural hydrated magnesium silicate with platey lamellar crystal morphology, high slip, and chemical inertness.',
-      description: 'Hydrated magnesium silicate powder processed for industrial fillers, plastic compounding, paints, and cosmetic grades. Sourced and processed at our Lawrence Road, Delhi facility with controlled particle classification.',
+      description: 'Hydrated magnesium silicate powder processed for industrial fillers, plastic compounding, paints, and cosmetic grades.',
       applications: [
         'Cosmetic face powders, body powders, blushes and calamine lotions',
         'Polypropylene (PP), PE and polymer masterbatch compounding',
