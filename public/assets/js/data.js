@@ -645,8 +645,25 @@
       id: 'polyester-resin',
       slug: 'polyester-resin',
       name: 'Polyester Resin',
-      image: '/assets/images/products/polyester-resin.webp',
-      alt: 'Polyester Resin - Deepali Minerals Industrial Supply',
+      image: '/assets/images/products/polyester-resin-red-dm-sack.png',
+      alt: 'Deepali Minerals Polyester Resin 50 Kg Red Branded Woven Sack',
+      gallery: [
+        {
+          src: '/assets/images/products/polyester-resin-red-dm-sack.png',
+          alt: 'DM Red Print Polyester Resin 50 Kg Woven Sack with Clear Resin Granules Bowl',
+          caption: 'DM Red Print Polyester Resin — 50 Kg Sack'
+        },
+        {
+          src: '/assets/images/products/polyester-resin-blue-dm-sack.png',
+          alt: 'DM Blue Print Polyester Resin 50 Kg Woven Sack with Crystal Resin Chips Bowl',
+          caption: 'DM Blue Print Polyester Resin — 50 Kg Sack'
+        },
+        {
+          src: '/assets/images/products/polyester-resin-crystal-chips.jpg',
+          alt: 'Clear Crystalline Polyester Resin Granules and Chips Sample',
+          caption: 'Clear Crystalline Polyester Resin Chips'
+        }
+      ],
       category: 'Functional Chemicals',
       status: 'source-catalogue',
       shortDescription: 'Unsaturated polyester resins formulated for mineral compounding in composites, FRP laminates, and gelcoats.',
@@ -1092,8 +1109,25 @@
       id: 'marble-chips',
       slug: 'marble-chips',
       name: 'Marble Chips',
-      image: '/assets/images/products/marble-chips-aggregates.webp',
-      alt: 'Marble Chips - Deepali Minerals Industrial Supply',
+      image: '/assets/images/products/marble-chips-red-dm-sack.png',
+      alt: 'Deepali Minerals Marble Chips 50 Kg Red Branded Sack with Natural Marble Stone Bowl',
+      gallery: [
+        {
+          src: '/assets/images/products/marble-chips-red-dm-sack.png',
+          alt: 'DM Red Print Marble Chips 50 Kg Sack with Natural Stone Chips Bowl',
+          caption: 'DM Red Print Marble Chips — 50 Kg Sack'
+        },
+        {
+          src: '/assets/images/products/marble-chips-blue-dm-sack.png',
+          alt: 'DM Blue Print Marble Chips 50 Kg Sack with Natural Stone Chips Bowl',
+          caption: 'DM Blue Print Marble Chips — 50 Kg Sack'
+        },
+        {
+          src: '/assets/images/products/marble-chips-natural-stones.webp',
+          alt: 'Screened Natural White and Grey Marble Stone Chips Aggregates',
+          caption: 'Screened Natural Marble Chips Aggregates'
+        }
+      ],
       category: 'Industrial Materials',
       status: 'source-catalogue',
       composition: 'Primary composition: Calcium Carbonate (CaCO₃)',
@@ -1127,8 +1161,30 @@
       id: 'barytes',
       slug: 'barytes',
       name: 'Barytes',
-      image: '/assets/images/products/barytes-powder.webp',
-      alt: 'Barytes - Deepali Minerals Industrial Supply',
+      image: '/assets/images/products/barytes-red-dm-sack.png',
+      alt: 'Deepali Minerals Barytes 50 Kg Red Branded Woven Sack',
+      gallery: [
+        {
+          src: '/assets/images/products/barytes-red-dm-sack.png',
+          alt: 'DM Red Print Barytes 50 Kg Woven Sack',
+          caption: 'DM Red Print Barytes — 50 Kg Sack'
+        },
+        {
+          src: '/assets/images/products/barytes-blue-dm-sack.png',
+          alt: 'DM Blue Print Barytes 50 Kg Woven Sack',
+          caption: 'DM Blue Print Barytes — 50 Kg Sack'
+        },
+        {
+          src: '/assets/images/products/barytes-ore-and-powder.webp',
+          alt: 'Natural Barytes Ore Lumps and Milled Barium Sulfate Powder',
+          caption: 'Natural Barytes Ore & Milled Powder'
+        },
+        {
+          src: '/assets/images/products/barytes-mineral-crystals.jpg',
+          alt: 'Natural Barite Barium Sulfate Crystalline Mineral Specimens',
+          caption: 'Natural Barite (BaSO₄) Mineral Specimens'
+        }
+      ],
       category: 'Mineral Powders',
       status: 'source-catalogue',
       composition: 'Primary composition: Barium Sulfate (BaSO₄)',
@@ -1162,8 +1218,35 @@
       id: 'french-chalk-powder',
       slug: 'french-chalk-powder',
       name: 'French Chalk Powder',
-      image: '/assets/images/products/french-chalk-powder.webp',
-      alt: 'French Chalk Powder - Deepali Minerals Industrial Supply',
+      image: '/assets/images/products/french-chalk-powder-red-dm-sack.png',
+      alt: 'Deepali Minerals French Chalk Powder 50 Kg Red Branded Woven Sack',
+      gallery: [
+        {
+          src: '/assets/images/products/french-chalk-powder-red-dm-sack.png',
+          alt: 'DM Red Print French Chalk Powder 50 Kg Woven Sack with Raw Lumps and Powder',
+          caption: 'DM Red Print French Chalk Powder — 50 Kg Sack'
+        },
+        {
+          src: '/assets/images/products/french-chalk-powder-pearl-talc-50kg-sack.jpeg',
+          alt: 'DM Pearl Talc French Chalk Powder 50 Kg Woven Sack',
+          caption: 'DM Pearl Talc — 50 Kg Industrial Sack'
+        },
+        {
+          src: '/assets/images/products/french-chalk-powder-sun-50kg-sack.jpeg',
+          alt: 'Sun Talc French Chalk Powder 50 Kg Woven Sack',
+          caption: 'Sun Talc Powder — 50 Kg Woven Sack'
+        },
+        {
+          src: '/assets/images/products/french-chalk-powder-slate-sample.webp',
+          alt: 'Fine Silky White French Chalk Powder Mound with Natural Talc Slab on Dark Slate',
+          caption: 'Fine Milled French Chalk Powder & Natural Talc Slab'
+        },
+        {
+          src: '/assets/images/products/french-chalk-powder-wooden-bowl.webp',
+          alt: 'Superfine White French Chalk Powder Sample in Wooden Bowl',
+          caption: 'Superfine White French Chalk Powder Sample'
+        }
+      ],
       category: 'Mineral Powders',
       status: 'source-catalogue',
       composition: 'Primary mineral: Talc | Chemical formula: Mg₃Si₄O₁₀(OH)₂',
@@ -1197,8 +1280,30 @@
       id: 'starch',
       slug: 'starch',
       name: 'Starch',
-      image: '/assets/images/products/starch-powder.webp',
-      alt: 'Starch - Deepali Minerals Industrial Supply',
+      image: '/assets/images/products/starch-red-dm-sack.png',
+      alt: 'Deepali Minerals Starch 50 Kg Red Branded Woven Sack',
+      gallery: [
+        {
+          src: '/assets/images/products/starch-red-dm-sack.png',
+          alt: 'DM Red Print Starch 50 Kg Woven Sack with Powder Bowl and Maize Kernels',
+          caption: 'DM Red Print Starch — 50 Kg Sack'
+        },
+        {
+          src: '/assets/images/products/starch-red-blue-dm-sacks.png',
+          alt: 'DM Red and Blue Print Starch 50 Kg Woven Sacks with Powder Samples',
+          caption: 'DM Red & Blue Print Starch — 50 Kg Packaging Options'
+        },
+        {
+          src: '/assets/images/products/starch-roquette-maize-50kg-sack.jpeg',
+          alt: 'Roquette Maize Starch 50 Kg Industrial Sack',
+          caption: 'Roquette Maize Starch — 50 Kg Sack'
+        },
+        {
+          src: '/assets/images/products/starch-powder-bowl.webp',
+          alt: 'Fine White Maize Starch Powder in Ceramic Bowl with Wooden Spoon',
+          caption: 'Fine White Maize Starch Powder Sample'
+        }
+      ],
       originType: 'Plant-Derived Industrial Formulation',
       imageDescription: 'White starch powder, bowl, and natural starch sources such as corn or cassava',
       category: 'Functional Chemicals',
