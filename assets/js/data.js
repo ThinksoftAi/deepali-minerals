@@ -195,11 +195,6 @@
           src: '/assets/images/products/soap-stone-fine-powder.jpeg',
           alt: 'Pulverized Fine White Soap Stone Powder Sample',
           caption: 'Pulverized Fine White Soap Stone Powder'
-        },
-        {
-          src: '/assets/images/products/soap-stone-milling-plant.jpeg',
-          alt: 'Industrial Soap Stone Grinding & Air Classification Mill',
-          caption: 'Industrial Grinding & Classification Plant'
         }
       ],
       category: 'Mineral Powders',
@@ -252,16 +247,6 @@
           src: '/assets/images/products/chalk-powder-red-dm-sack-mound.png',
           alt: 'Fine White Chalk Powder Mound & DM Red Print 50 Kg Branded Sack',
           caption: 'Fine White Chalk Powder & DM 50 Kg Sack'
-        },
-        {
-          src: '/assets/images/products/chalk-powder-warehouse-loading-red.png',
-          alt: 'Deepali Minerals Warehouse Loading DM Red Print Chalk Powder 50 Kg Sack',
-          caption: 'Warehouse Loading — DM Red Print 50 Kg Sack'
-        },
-        {
-          src: '/assets/images/products/chalk-powder-warehouse-dispatch-blue.png',
-          alt: 'Deepali Minerals Warehouse Pallet Dispatch DM Blue Print Chalk Powder 50 Kg Sack',
-          caption: 'Warehouse Dispatch — DM Blue Print 50 Kg Sack'
         }
       ],
       category: 'Mineral Powders',
@@ -296,8 +281,30 @@
       id: 'hydrated-lime',
       slug: 'hydrated-lime',
       name: 'Hydrated Lime',
-      image: '/assets/images/products/hydrated-lime-powder.webp',
-      alt: 'Hydrated Lime - Deepali Minerals Industrial Supply',
+      image: '/assets/images/products/hydrated-lime-red-dm-sack.png',
+      alt: 'Deepali Minerals Hydrated Lime 50 Kg Red Branded Sack with Fine White Powder',
+      gallery: [
+        {
+          src: '/assets/images/products/hydrated-lime-red-dm-sack.png',
+          alt: 'DM Red Print Hydrated Lime 50 Kg Sack with White Powder Sample',
+          caption: 'DM Red Print Hydrated Lime — 50 Kg Sack'
+        },
+        {
+          src: '/assets/images/products/hydrated-lime-blue-dm-sack.png',
+          alt: 'DM Blue Print Hydrated Lime 50 Kg Sack with White Powder Sample',
+          caption: 'DM Blue Print Hydrated Lime — 50 Kg Sack'
+        },
+        {
+          src: '/assets/images/products/hydrated-lime-fine-powder.webp',
+          alt: 'Fine White Hydrated Lime Calcium Hydroxide Powder',
+          caption: 'Fine White Hydrated Lime Powder'
+        },
+        {
+          src: '/assets/images/products/hydrated-lime-calcium-hydroxide-powder.webp',
+          alt: 'Industrial Grade Hydrated Lime Ca(OH)2 Powder Sample',
+          caption: 'Industrial Grade Hydrated Lime Ca(OH)₂ Powder'
+        }
+      ],
       category: 'Functional Chemicals',
       status: 'source-catalogue',
       shortDescription: 'High available calcium hydroxide Ca(OH)2 powder for chemical synthesis, effluent treatment (ETP), and construction.',
@@ -332,8 +339,25 @@
       id: 'china-clay',
       slug: 'china-clay',
       name: 'China Clay',
-      image: '/assets/images/products/china-clay-powder.webp',
-      alt: 'China Clay - Deepali Minerals Industrial Supply',
+      image: '/assets/images/products/china-clay-red-dm-sack.png',
+      alt: 'Deepali Minerals China Clay 50 Kg Red Branded Sack with Natural Clay Lumps and Fine White Powder',
+      gallery: [
+        {
+          src: '/assets/images/products/china-clay-red-dm-sack.png',
+          alt: 'DM Red Print China Clay 50 Kg Sack with Raw Lumps & Fine Powder',
+          caption: 'DM Red Print China Clay — 50 Kg Sack'
+        },
+        {
+          src: '/assets/images/products/china-clay-blue-dm-sack.png',
+          alt: 'DM Blue Print China Clay 50 Kg Sack with Raw Lumps & Fine Powder',
+          caption: 'DM Blue Print China Clay — 50 Kg Sack'
+        },
+        {
+          src: '/assets/images/products/china-clay-bhambhani-25kg-sack.jpeg',
+          alt: 'Bhambhani China Clay Powder 25 Kg Sack',
+          caption: 'Bhambhani China Clay Powder — 25 Kg Sack'
+        }
+      ],
       category: 'Mineral Powders',
       status: 'source-catalogue',
       shortDescription: 'Hydrous aluminum silicate kaolin refined through systematic levigation for ceramic casting, paper, and coatings.',
@@ -401,8 +425,25 @@
       id: 'marble-powder',
       slug: 'marble-powder',
       name: 'Marble Powder',
-      image: '/assets/images/products/marble-powder.webp',
-      alt: 'Marble Powder - Deepali Minerals Industrial Supply',
+      image: '/assets/images/products/marble-powder-red-dm-sack.png',
+      alt: 'Deepali Minerals Marble Powder 50 Kg Red Branded Sack with White Marble Chunks and Fine Powder',
+      gallery: [
+        {
+          src: '/assets/images/products/marble-powder-red-dm-sack.png',
+          alt: 'DM Red Print Marble Powder 50 Kg Sack with White Marble Chunks & Powder',
+          caption: 'DM Red Print Marble Powder — 50 Kg Sack'
+        },
+        {
+          src: '/assets/images/products/marble-powder-blue-dm-sack.png',
+          alt: 'DM Blue Print Marble Powder 50 Kg Sack with White Marble Chunks & Powder',
+          caption: 'DM Blue Print Marble Powder — 50 Kg Sack'
+        },
+        {
+          src: '/assets/images/products/marble-powder-fine-white.webp',
+          alt: 'Super White Fine Crushed Marble Powder Sample',
+          caption: 'Super White Fine Marble Powder'
+        }
+      ],
       category: 'Mineral Powders',
       status: 'source-catalogue',
       shortDescription: 'Crushed high-whiteness marble mineral powder for wall putty, cultured marble, and decorative cement flooring.',
@@ -435,8 +476,30 @@
       id: 'quartz-powder',
       slug: 'quartz-powder',
       name: 'Quartz Powder',
-      image: '/assets/images/products/quartz-powder.webp',
-      alt: 'Deepali Minerals Quartz Powder Heap with Metal Scoop, Raw Quartz Boulders and Processing Yard',
+      image: '/assets/images/products/quartz-powder-red-dm-sack.png',
+      alt: 'Deepali Minerals Quartz Powder 50 Kg Red Branded Sack with Raw Quartz Crystal and Fine White Powder',
+      gallery: [
+        {
+          src: '/assets/images/products/quartz-powder-red-dm-sack.png',
+          alt: 'DM Red Print Quartz Powder 50 Kg Sack with Raw Quartz Crystal & Powder Mound',
+          caption: 'DM Red Print Quartz Powder — 50 Kg Sack'
+        },
+        {
+          src: '/assets/images/products/quartz-powder-blue-dm-sack.png',
+          alt: 'DM Blue Print Quartz Powder 50 Kg Sack with Raw Quartz Crystal & Powder Heap',
+          caption: 'DM Blue Print Quartz Powder — 50 Kg Sack'
+        },
+        {
+          src: '/assets/images/products/quartz-powder-white-silica.webp',
+          alt: 'Fine White Crystalline Quartz Powder Sample',
+          caption: 'High-Purity White Quartz Powder'
+        },
+        {
+          src: '/assets/images/products/quartz-powder-raw-mineral.webp',
+          alt: 'Raw Natural White Quartz Mineral Rock Lump',
+          caption: 'Raw Natural White Quartz Mineral'
+        }
+      ],
       category: 'Mineral Powders',
       status: 'source-catalogue',
       shortDescription: 'High-purity crystalline silicon dioxide powder offering Mohs hardness 7, chemical inertness, and thermal endurance.',
@@ -469,8 +532,25 @@
       id: 'calcium-carbonate',
       slug: 'calcium-carbonate',
       name: 'Calcium Carbonate',
-      image: '/assets/images/products/calcium-carbonate-powder.webp',
-      alt: 'Calcium Carbonate - Deepali Minerals Industrial Supply',
+      image: '/assets/images/products/calcium-carbonate-red-dm-sack.png',
+      alt: 'Deepali Minerals Calcium Carbonate 50 Kg Red Branded Sack with Natural Limestone Rocks and Fine White Powder',
+      gallery: [
+        {
+          src: '/assets/images/products/calcium-carbonate-red-dm-sack.png',
+          alt: 'DM Red Print Calcium Carbonate 50 Kg Sack with Natural Rocks & Powder',
+          caption: 'DM Red Print Calcium Carbonate — 50 Kg Sack'
+        },
+        {
+          src: '/assets/images/products/calcium-carbonate-blue-dm-sack.png',
+          alt: 'DM Blue Print Calcium Carbonate 50 Kg Sack with Natural Rocks & Powder',
+          caption: 'DM Blue Print Calcium Carbonate — 50 Kg Sack'
+        },
+        {
+          src: '/assets/images/products/calcium-carbonate-kunal-kc111-sack.jpeg',
+          alt: 'KC-111 Precipitated Calcium Carbonate 50 Kg Sack — Kunal Calcium Limited',
+          caption: 'KC-111 Precipitated Calcium Carbonate — 50 Kg Sack'
+        }
+      ],
       category: 'Mineral Powders',
       status: 'source-catalogue',
       shortDescription: 'Precipitated (PCC), Ground (GCC), and Surface-Coated Calcium Carbonate for rigid PVC, cables, and polymers.',
