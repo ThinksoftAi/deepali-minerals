@@ -590,8 +590,30 @@
       id: 'redoxide',
       slug: 'redoxide',
       name: 'Redoxide',
-      image: '/assets/images/products/red-oxide-powder.webp',
-      alt: 'Red Oxide - Deepali Minerals Industrial Supply',
+      image: '/assets/images/products/red-oxide-red-dm-sack.png',
+      alt: 'Deepali Minerals Red Oxide 50 Kg Red Branded Sack with Red Iron Oxide Powder Pile',
+      gallery: [
+        {
+          src: '/assets/images/products/red-oxide-red-dm-sack.png',
+          alt: 'DM Red Print Red Oxide 50 Kg Sack with Iron Oxide Powder Pile',
+          caption: 'DM Red Print Red Oxide — 50 Kg Sack'
+        },
+        {
+          src: '/assets/images/products/red-oxide-blue-dm-sack.png',
+          alt: 'DM Blue Print Red Oxide 50 Kg Sack with Iron Oxide Powder Mound',
+          caption: 'DM Blue Print Red Oxide — 50 Kg Sack'
+        },
+        {
+          src: '/assets/images/products/red-oxide-ore-and-powder.webp',
+          alt: 'Natural Hematite Red Oxide Ore Chunks and Fine Milled Pigment Powder',
+          caption: 'Natural Hematite Ore & Red Oxide Powder'
+        },
+        {
+          src: '/assets/images/products/red-oxide-pigment-texture.webp',
+          alt: 'Fine Brick-Red Iron Oxide Pigment Powder Close-Up Texture',
+          caption: 'Fine Red Iron Oxide Pigment Powder'
+        }
+      ],
       category: 'Functional Chemicals',
       status: 'source-catalogue',
       shortDescription: 'Natural and synthetic iron oxide red pigment (Fe2O3) offering strong tinting power and anti-corrosive protection.',
@@ -656,8 +678,30 @@
       id: 'zinc-oxide',
       slug: 'zinc-oxide',
       name: 'Zinc Oxide',
-      image: '/assets/images/products/zinc-oxide-powder.webp',
-      alt: 'Zinc Oxide - Deepali Minerals Industrial Supply',
+      image: '/assets/images/products/zinc-oxide-red-dm-sack.png',
+      alt: 'Deepali Minerals Zinc Oxide 50 Kg Red Branded Sack with Fine White Powder Dish',
+      gallery: [
+        {
+          src: '/assets/images/products/zinc-oxide-red-dm-sack.png',
+          alt: 'DM Red Print Zinc Oxide 50 Kg Sack with Fine White Powder Dish',
+          caption: 'DM Red Print Zinc Oxide — 50 Kg Sack'
+        },
+        {
+          src: '/assets/images/products/zinc-oxide-blue-dm-sack.png',
+          alt: 'DM Blue Print Zinc Oxide 50 Kg Sack with Fine White Powder Dish',
+          caption: 'DM Blue Print Zinc Oxide — 50 Kg Sack'
+        },
+        {
+          src: '/assets/images/products/zinc-oxide-ganpati-25kg-sack.webp',
+          alt: 'Ganpati Brand White Seal Zinc Oxide 25 Kg Industrial Sack',
+          caption: 'White Seal Zinc Oxide — 25 Kg Industrial Sack'
+        },
+        {
+          src: '/assets/images/products/zinc-oxide-fine-powder.webp',
+          alt: 'High-Purity White Zinc Oxide Powder Sample',
+          caption: 'High-Purity White Zinc Oxide Powder'
+        }
+      ],
       category: 'Functional Chemicals',
       status: 'source-catalogue',
       shortDescription: 'High-purity White Seal and Active Rubber Grade Zinc Oxide (ZnO) for vulcanization kinetics and personal care.',
@@ -690,8 +734,30 @@
       id: 'zinc-stearates',
       slug: 'zinc-stearates',
       name: 'Zinc Stearates',
-      image: '/assets/images/products/zinc-stearates-powder.webp',
-      alt: 'Deepali Minerals Zinc Stearate 50Kg Crown Packaging Bags, Powder Scoop and Laboratory Crystallization Dish',
+      image: '/assets/images/products/zinc-stearate-red-dm-sack.png',
+      alt: 'Deepali Minerals Zinc Stearate 50 Kg Red Branded Sack with Fine White Powder Dish',
+      gallery: [
+        {
+          src: '/assets/images/products/zinc-stearate-red-dm-sack.png',
+          alt: 'DM Red Print Zinc Stearate 50 Kg Sack with Fine White Powder Dish',
+          caption: 'DM Red Print Zinc Stearate — 50 Kg Sack'
+        },
+        {
+          src: '/assets/images/products/zinc-stearate-blue-dm-sack.png',
+          alt: 'DM Blue Print Zinc Stearate 50 Kg Sack with Fine White Powder Dish',
+          caption: 'DM Blue Print Zinc Stearate — 50 Kg Sack'
+        },
+        {
+          src: '/assets/images/products/zinc-stearate-fine-powder-slate.webp',
+          alt: 'Fine Hydrophobic White Zinc Stearate Powder Sample',
+          caption: 'Fine White Zinc Stearate Powder'
+        },
+        {
+          src: '/assets/images/products/zinc-stearate-powder-dish.webp',
+          alt: 'Zinc Stearate Polymer & Coating Grade Powder in Laboratory Glass Dish',
+          caption: 'Polymer & Coating Grade Zinc Stearate Sample'
+        }
+      ],
       category: 'Functional Chemicals',
       status: 'source-catalogue',
       shortDescription: 'Fine hydrophobic metal soap functioning as an internal lubricant, release agent, and heat stabilizer.',
@@ -723,8 +789,35 @@
       id: 'magnesium-carbonate',
       slug: 'magnesium-carbonate',
       name: 'Magnesium Carbonate',
-      image: '/assets/images/products/magnesium-carbonate-powder.webp',
-      alt: 'Magnesium Carbonate - Deepali Minerals Industrial Supply',
+      image: '/assets/images/products/magnesium-carbonate-red-dm-sack.png',
+      alt: 'Deepali Minerals Magnesium Carbonate 50 Kg Red Branded Sack with Fine White Powder Dish and Mineral Lumps',
+      gallery: [
+        {
+          src: '/assets/images/products/magnesium-carbonate-red-dm-sack.png',
+          alt: 'DM Red Print Magnesium Carbonate 50 Kg Sack with Powder Dish & Mineral Lumps',
+          caption: 'DM Red Print Magnesium Carbonate — 50 Kg Sack'
+        },
+        {
+          src: '/assets/images/products/magnesium-carbonate-blue-dm-sack.png',
+          alt: 'DM Blue Print Magnesium Carbonate 50 Kg Sack with Mineral Lumps & Powder Dish',
+          caption: 'DM Blue Print Magnesium Carbonate — 50 Kg Sack'
+        },
+        {
+          src: '/assets/images/products/magnesium-carbonate-light-20kg-bag.jpeg',
+          alt: 'Light Magnesium Carbonate 20 Kg Industrial Warehouse Bag',
+          caption: 'Light Magnesium Carbonate — 20 Kg Industrial Bag'
+        },
+        {
+          src: '/assets/images/products/magnesium-carbonate-lumps-and-powder.webp',
+          alt: 'Magnesium Carbonate White Mineral Blocks and Fine Powder Sample',
+          caption: 'Magnesium Carbonate Blocks & Fine Powder'
+        },
+        {
+          src: '/assets/images/products/magnesium-carbonate-fine-powder.webp',
+          alt: 'Ultra-White Fine Light Magnesium Carbonate Powder Mound',
+          caption: 'Ultra-White Fine Magnesium Carbonate Powder'
+        }
+      ],
       category: 'Mineral Powders',
       status: 'source-catalogue',
       shortDescription: 'Basic Magnesium Carbonate in light and heavy grades for translucent rubber reinforcing and cosmetic powders.',
@@ -758,8 +851,30 @@
       id: 'dolomite-powder',
       slug: 'dolomite-powder',
       name: 'Dolomite Powder',
-      image: '/assets/images/products/dolomite-powder.webp',
-      alt: 'Deepali Minerals Dolomite 50Kg Mountain-Logo Packaging, Granular Mineral Heap, Metal Scoop, Inspection Dish and Quarry Plant',
+      image: '/assets/images/products/dolomite-powder-red-dm-sack.png',
+      alt: 'Deepali Minerals Dolomite Powder 50 Kg Red Branded Sack with Raw Dolomite Rocks and Fine White Powder',
+      gallery: [
+        {
+          src: '/assets/images/products/dolomite-powder-red-dm-sack.png',
+          alt: 'DM Red Print Dolomite 50 Kg Sack with Raw Dolomite Rocks & Powder Dish',
+          caption: 'DM Red Print Dolomite Powder — 50 Kg Sack'
+        },
+        {
+          src: '/assets/images/products/dolomite-powder-blue-dm-sack.png',
+          alt: 'DM Blue Print Dolomite 50 Kg Sack with Fine White Dolomite Powder Pile',
+          caption: 'DM Blue Print Dolomite Powder — 50 Kg Sack'
+        },
+        {
+          src: '/assets/images/products/dolomite-powder-white-heap.jpg',
+          alt: 'Superfine Bright White Dolomite Mineral Powder Heap',
+          caption: 'Superfine White Dolomite Powder'
+        },
+        {
+          src: '/assets/images/products/dolomite-powder-crystalline.webp',
+          alt: 'Natural Crystalline Dolomite Mineral Powder Sample',
+          caption: 'Natural Crystalline Dolomite Powder Sample'
+        }
+      ],
       category: 'Mineral Powders',
       status: 'source-catalogue',
       shortDescription: 'Double carbonate of calcium and magnesium CaMg(CO3)2 for wall putty, texture paints, and ceramics.',
@@ -792,8 +907,40 @@
       id: 'silica',
       slug: 'silica',
       name: 'Silica',
-      image: '/assets/images/products/silica-sand-powder.webp',
-      alt: 'Silica - Deepali Minerals Industrial Supply',
+      image: '/assets/images/products/silica-red-dm-sack.png',
+      alt: 'Deepali Minerals Silica 50 Kg Red Branded Sack with Fine White Silica Powder Bowl',
+      gallery: [
+        {
+          src: '/assets/images/products/silica-red-dm-sack.png',
+          alt: 'DM Red Print Silica 50 Kg Sack with Fine White Powder Dish',
+          caption: 'DM Red Print Silica — 50 Kg Sack'
+        },
+        {
+          src: '/assets/images/products/silica-blue-dm-sack.png',
+          alt: 'DM Blue Print Silica 50 Kg Sack with Fine White Powder Dish',
+          caption: 'DM Blue Print Silica — 50 Kg Sack'
+        },
+        {
+          src: '/assets/images/products/silica-lab-sieve-and-crystals.webp',
+          alt: 'Silica Powder in Laboratory Sieve Dish with Raw Quartz Crystals',
+          caption: 'Silica Sieve Sample & Raw Quartz Crystals'
+        },
+        {
+          src: '/assets/images/products/silica-fine-powder-bowl.webp',
+          alt: 'Micronized Fine White Silica Powder in Wooden Bowl',
+          caption: 'Micronized Fine White Silica Powder'
+        },
+        {
+          src: '/assets/images/products/silica-white-granular-mound.webp',
+          alt: 'High-Purity White Crystalline Silica Powder Heap',
+          caption: 'High-Purity Crystalline Silica Powder'
+        },
+        {
+          src: '/assets/images/products/silica-crystalline-granules.webp',
+          alt: 'Refined Crystalline Silica Granules Close-Up',
+          caption: 'Refined Crystalline Silica Granules'
+        }
+      ],
       category: 'Industrial Materials',
       status: 'source-catalogue',
       shortDescription: 'Crystalline silicon dioxide SiO2 powder offering hardness, chemical inertness, and thermal stability.',
@@ -826,8 +973,35 @@
       id: 'titanium-dioxide',
       slug: 'titanium-dioxide',
       name: 'Titanium Di Oxide',
-      image: '/assets/images/products/titanium-dioxide-powder.webp',
-      alt: 'Titanium Di Oxide - Deepali Minerals Industrial Supply',
+      image: '/assets/images/products/titanium-dioxide-red-dm-sack.png',
+      alt: 'Deepali Minerals Titanium Dioxide 50 Kg Red Branded Sack with High-Opacity White Pigment Powder Bowl',
+      gallery: [
+        {
+          src: '/assets/images/products/titanium-dioxide-red-dm-sack.png',
+          alt: 'DM Red Print Titanium Dioxide 50 Kg Sack with White Pigment Powder Bowl',
+          caption: 'DM Red Print Titanium Dioxide — 50 Kg Sack'
+        },
+        {
+          src: '/assets/images/products/titanium-dioxide-blue-dm-sack.png',
+          alt: 'DM Blue Print Titanium Dioxide 50 Kg Sack with White Pigment Powder Bowl',
+          caption: 'DM Blue Print Titanium Dioxide — 50 Kg Sack'
+        },
+        {
+          src: '/assets/images/products/titanium-dioxide-rutile-25kg-bag.jpeg',
+          alt: 'Rutile Titanium Dioxide R6618(T) 25 Kg Industrial Bag',
+          caption: 'Rutile Titanium Dioxide R6618(T) — 25 Kg Bag'
+        },
+        {
+          src: '/assets/images/products/titanium-dioxide-lab-sample.webp',
+          alt: 'Titanium Dioxide TiO2 Pigment Quality Inspection Sample in Laboratory',
+          caption: 'Titanium Dioxide Laboratory Pigment Sample'
+        },
+        {
+          src: '/assets/images/products/titanium-dioxide-wooden-bowl.jpg',
+          alt: 'High-Opacity White Titanium Dioxide Powder with Scoop and Lumps',
+          caption: 'High-Opacity White Titanium Dioxide Powder'
+        }
+      ],
       category: 'Functional Chemicals',
       status: 'source-catalogue',
       composition: 'Primary composition: Titanium Dioxide (TiO₂)',
@@ -861,8 +1035,30 @@
       id: 'quartz-sand',
       slug: 'quartz-sand',
       name: 'Quartz Sand',
-      image: '/assets/images/products/quartz-sand-grains.webp',
-      alt: 'Quartz Sand - Deepali Minerals Industrial Supply',
+      image: '/assets/images/products/quartz-sand-red-dm-sack.png',
+      alt: 'Deepali Minerals Quartz Sand 50 Kg Red Branded Sack with Crystalline Quartz Sand Bowl',
+      gallery: [
+        {
+          src: '/assets/images/products/quartz-sand-red-dm-sack.png',
+          alt: 'DM Red Print Quartz Sand 50 Kg Sack with Crystalline Sand Bowl',
+          caption: 'DM Red Print Quartz Sand — 50 Kg Sack'
+        },
+        {
+          src: '/assets/images/products/quartz-sand-blue-dm-sack.png',
+          alt: 'DM Blue Print Quartz Sand 50 Kg Sack with Granular Quartz Sand Bowl',
+          caption: 'DM Blue Print Quartz Sand — 50 Kg Sack'
+        },
+        {
+          src: '/assets/images/products/quartz-sand-crystal-granules.jpg',
+          alt: 'High-Purity Crystalline Quartz Sand Granules Close-Up',
+          caption: 'High-Purity Crystalline Quartz Sand Granules'
+        },
+        {
+          src: '/assets/images/products/quartz-sand-white-heap.webp',
+          alt: 'Graded White Industrial Quartz Sand Heap',
+          caption: 'Graded White Industrial Quartz Sand'
+        }
+      ],
       category: 'Industrial Materials',
       status: 'source-catalogue',
       composition: 'Primary composition: Silicon Dioxide (SiO₂)',
