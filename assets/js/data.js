@@ -391,8 +391,30 @@
       id: 'kaoline',
       slug: 'kaoline',
       name: 'Kaoline',
-      image: '/assets/images/products/kaoline-clay-powder.webp',
-      alt: 'Kaoline - Deepali Minerals Industrial Supply',
+      image: '/assets/images/products/kaoline-red-dm-sack.png',
+      alt: 'Deepali Minerals Kaoline 50 Kg Red Branded Woven Sack',
+      gallery: [
+        {
+          src: '/assets/images/products/kaoline-red-dm-sack.png',
+          alt: 'DM Red Print Kaoline 50 Kg Woven Sack with Powder Bowl and Clay Lumps',
+          caption: 'DM Red Print Kaoline — 50 Kg Sack'
+        },
+        {
+          src: '/assets/images/products/kaoline-blue-dm-sack.png',
+          alt: 'DM Blue Print Kaolin (China Clay) 50 Kg Woven Sack with Powder Display',
+          caption: 'DM Blue Print Kaolin (China Clay) — 50 Kg Sack'
+        },
+        {
+          src: '/assets/images/products/kaoline-bhambhani-25kg-sack.webp',
+          alt: 'Bhambhani China Clay Powder 25 Kg Industrial Sack',
+          caption: 'Bhambhani China Clay Powder — 25 Kg Sack'
+        },
+        {
+          src: '/assets/images/products/kaoline-lab-sample.webp',
+          alt: 'Fine White Kaoline Clay Powder Sample and Raw Lumps in Laboratory',
+          caption: 'Fine White Kaoline Powder & Raw Clay Lumps'
+        }
+      ],
       category: 'Mineral Powders',
       status: 'source-catalogue',
       shortDescription: 'High-brightness calcined and pharmaceutical kaolin clay refined for opacity, purity, and low abrasion index.',
