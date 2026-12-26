@@ -1730,26 +1730,28 @@
             </p>
           </div>
 
-          <!-- Illustrative Industrial Visual Row -->
+          <!-- Operations & Capabilities Visual Row -->
           <div class="dm-ops-photo-row">
             <div class="dm-ops-photo-card">
               <img
-                src="${root}/assets/images/gallery/packaging_warehouse_bags.jpg"
-                alt="Industrial mineral bag packaging and covered dry storage"
+                src="${root}/assets/images/brand/operations-workflow-banner.png"
+                alt="Deepali Minerals Operations Workflow — Sourcing, Warehousing, Packaging, Documentation and Dispatch"
                 loading="lazy"
+                decoding="async"
               />
               <div class="dm-ops-photo-caption">
-                <strong>Packaging &amp; Dry Storage:</strong> Moisture-protected 25 kg &amp; 50 kg PP/HDPE bag handling (illustrative industrial image).
+                <strong>End-to-End Workflow:</strong> Sourcing, warehousing, moisture-protected packaging, documentation, and dispatch coordination.
               </div>
             </div>
             <div class="dm-ops-photo-card">
               <img
-                src="${root}/assets/images/gallery/logistics_transit_network.jpg"
-                alt="Industrial freight transport and mineral dispatch logistics"
+                src="${root}/assets/images/brand/operations-capabilities-banner.png"
+                alt="Deepali Minerals Operations &amp; Capabilities — Sourcing &amp; Procurement, Handling &amp; Storage, Packaging, and Dispatch Coordination"
                 loading="lazy"
+                decoding="async"
               />
               <div class="dm-ops-photo-caption">
-                <strong>Pan-India Logistics:</strong> Coordinated FTL and PTL road transport across industrial corridors (illustrative industrial image).
+                <strong>Lawrence Road Dispatch Hub:</strong> Coordinated handling, branded sack storage, and pan-India road transport across industrial corridors.
               </div>
             </div>
           </div>
