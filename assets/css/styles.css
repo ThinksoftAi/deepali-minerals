@@ -7423,6 +7423,19 @@ body.dm-restored-classic .canonical-card-photo-wrap {
   display: block;
 }
 
+.industry-top-hero-photo-frame--full {
+  height: auto !important;
+  line-height: 0;
+  background: #FFFFFF;
+}
+
+.industry-top-hero-photo-frame--full img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
 .industry-hero-content-below {
   padding-top: 2.25rem;
 }
@@ -7437,6 +7450,9 @@ body.dm-restored-classic .canonical-card-photo-wrap {
   }
   .industry-top-hero-photo-frame {
     height: clamp(200px, 52vw, 320px);
+  }
+  .industry-top-hero-photo-frame--full {
+    height: auto !important;
   }
   .industry-hero-content-below {
     padding-top: 1.5rem;
@@ -9765,6 +9781,45 @@ a.dm-visual-industry-card:hover .dm-vic-media img {
     grid-template-columns: 1fr;
   }
 }
+
+/* About Us Page: Full-Width Warehouse Entrance Banner Above All Text */
+.about-hero-v2.about-hero-v2--top-image {
+  padding-top: 0 !important;
+  padding-bottom: 3.5rem !important;
+}
+
+.about-top-hero-banner {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: #FFFFFF;
+  border-bottom: 1px solid #E2E5E9;
+  line-height: 0;
+}
+
+.about-top-hero-banner img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.about-hero-content-below {
+  padding-top: clamp(2rem, 4vw, 3.25rem);
+}
+
+@media (max-width: 1024px) {
+  .about-hero-v2.about-hero-v2--top-image {
+    padding-top: 0 !important;
+    padding-bottom: 2.75rem !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .about-hero-content-below {
+    padding-top: 1.75rem;
+  }
+}
+
 
 
 

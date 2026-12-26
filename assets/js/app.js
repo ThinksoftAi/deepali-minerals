@@ -255,16 +255,20 @@
     `;
   }
 
-  function renderFullWidthIndustryHeroBanner({ pageKey, imgSrc, alt, backupSrc }) {
+  function renderFullWidthIndustryHeroBanner({ pageKey, imgSrc, alt, backupSrc, fullBanner }) {
+    const frameClass = fullBanner
+      ? 'industry-top-hero-photo-frame industry-top-hero-photo-frame--full'
+      : 'industry-top-hero-photo-frame';
     return `
       <div class="industry-top-hero-banner" data-hero-visual-banner="${esc(pageKey)}">
-        <div class="industry-top-hero-photo-frame">
+        <div class="${frameClass}">
           <img
             src="${imgSrc}"
             alt="${esc(alt)}"
             data-photo-src="${imgSrc}"
             ${backupSrc ? `data-backup-src="${backupSrc}"` : ''}
             loading="eager"
+            decoding="async"
           />
         </div>
       </div>
@@ -1445,7 +1449,7 @@
           <div class="dm-hero-carousel-track" data-hero-carousel-track>
             <div class="dm-hero-carousel-slide">
               <img
-                src="/assets/aistudio/Deepali_Minerals_Paints_and_Pigments_08e8acc5.png"
+                src="${root}/assets/images/hero/hero-banner-1-paints.png"
                 alt="Deepali Minerals — Industrial Minerals for Paints, Coatings and Pigments"
                 class="dm-mineral-hero-img"
                 loading="eager"
@@ -1454,7 +1458,7 @@
             </div>
             <div class="dm-hero-carousel-slide">
               <img
-                src="/assets/aistudio/Ceramic_Minerals_Industrial_Showcase_c2a6387f.png"
+                src="${root}/assets/images/hero/hero-banner-2-ceramics.png"
                 alt="Deepali Minerals — Industrial Minerals for Ceramics, Tiles and Sanitaryware"
                 class="dm-mineral-hero-img"
                 loading="eager"
@@ -1463,7 +1467,7 @@
             </div>
             <div class="dm-hero-carousel-slide">
               <img
-                src="/assets/aistudio/Sunlit_Mineral-Enriched_Farm_Field_60038b5f.png"
+                src="${root}/assets/images/hero/hero-banner-3-agriculture.png"
                 alt="Deepali Minerals — Mineral-Enriched Agricultural and Industrial Solutions"
                 class="dm-mineral-hero-img"
                 loading="eager"
@@ -1472,7 +1476,7 @@
             </div>
             <div class="dm-hero-carousel-slide">
               <img
-                src="/assets/aistudio/Deepali_Minerals_Polymer_Showcase_bce816f1.png"
+                src="${root}/assets/images/hero/hero-banner-4-polymers.png"
                 alt="Deepali Minerals — Industrial Minerals for Plastics, Polymers and Masterbatch"
                 class="dm-mineral-hero-img"
                 loading="eager"
@@ -1481,7 +1485,7 @@
             </div>
             <div class="dm-hero-carousel-slide">
               <img
-                src="/assets/aistudio/Deepali_Minerals_Construction_Materials_Banner_78a94937.png"
+                src="${root}/assets/images/hero/hero-banner-5-construction.png"
                 alt="Deepali Minerals — Industrial Minerals for Construction and Building Materials"
                 class="dm-mineral-hero-img"
                 loading="eager"
@@ -1490,7 +1494,7 @@
             </div>
             <div class="dm-hero-carousel-slide" aria-hidden="true">
               <img
-                src="/assets/aistudio/Deepali_Minerals_Paints_and_Pigments_08e8acc5.png"
+                src="${root}/assets/images/hero/hero-banner-1-paints.png"
                 alt=""
                 class="dm-mineral-hero-img"
                 loading="eager"
@@ -3094,8 +3098,9 @@
       <section class="industry-hub-hero industry-hero--top-image">
         ${renderFullWidthIndustryHeroBanner({
           pageKey: 'industries-hub',
-          imgSrc: `${root}/assets/images/industries/industries-hub-hero.webp`,
-          alt: 'Industrial Manufacturing Sectors Supplied by Deepali Minerals'
+          imgSrc: `${root}/assets/images/brand/industries-hub-solutions-banner.png`,
+          alt: 'Deepali Minerals — Industrial Minerals for Multiple Industries',
+          fullBanner: true
         })}
 
         <div class="shell industry-hero-content-below">
