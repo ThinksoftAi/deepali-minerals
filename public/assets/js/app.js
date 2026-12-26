@@ -1551,15 +1551,14 @@
         <div class="shell dm-about-split">
           <div class="dm-about-media-frame">
             <img
-              src="${root}/assets/images/industries/corporate-intro-banner.webp"
-              data-photo-src="${root}/assets/images/industries/corporate-intro-banner.webp"
-              data-backup-src="${root}/assets/images/industries/backup/corporate-intro-banner.webp"
-              alt="Industrial mineral supply and processing workflow"
+              src="${root}/assets/images/brand/home-about-facility-certifications.png"
+              alt="Deepali Minerals Facility, Industrial Mineral Powders, and ISO 9001:2015 &amp; ISO 14001:2015 Certifications"
               loading="lazy"
+              decoding="async"
             />
             <div class="dm-about-caption">
               <span>Corporate Office: Lawrence Road, New Delhi</span>
-              <span>Illustrative industrial image</span>
+              <span>ISO 9001:2015 &amp; ISO 14001:2015 Certified</span>
             </div>
           </div>
 
