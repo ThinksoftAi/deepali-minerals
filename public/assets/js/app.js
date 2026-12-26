@@ -1441,14 +1441,72 @@
            B. HERO BANNER — INDUSTRIAL MINERALS
            ==================================================================== -->
       <section class="dm-mineral-hero" id="hero">
-        <div class="dm-mineral-hero-media">
-          <img
-            src="${root}/assets/images/gallery/hero_industrial_minerals.jpg"
-            alt="Industrial mineral quarry and material processing landscape"
-            class="dm-mineral-hero-img"
-            loading="eager"
-          />
+        <div class="dm-mineral-hero-media" data-hero-carousel>
+          <div class="dm-hero-carousel-track" data-hero-carousel-track>
+            <div class="dm-hero-carousel-slide">
+              <img
+                src="/assets/aistudio/Deepali_Minerals_Paints_and_Pigments_08e8acc5.png"
+                alt="Deepali Minerals — Industrial Minerals for Paints, Coatings and Pigments"
+                class="dm-mineral-hero-img"
+                loading="eager"
+                decoding="async"
+              />
+            </div>
+            <div class="dm-hero-carousel-slide">
+              <img
+                src="/assets/aistudio/Ceramic_Minerals_Industrial_Showcase_c2a6387f.png"
+                alt="Deepali Minerals — Industrial Minerals for Ceramics, Tiles and Sanitaryware"
+                class="dm-mineral-hero-img"
+                loading="eager"
+                decoding="async"
+              />
+            </div>
+            <div class="dm-hero-carousel-slide">
+              <img
+                src="/assets/aistudio/Sunlit_Mineral-Enriched_Farm_Field_60038b5f.png"
+                alt="Deepali Minerals — Mineral-Enriched Agricultural and Industrial Solutions"
+                class="dm-mineral-hero-img"
+                loading="eager"
+                decoding="async"
+              />
+            </div>
+            <div class="dm-hero-carousel-slide">
+              <img
+                src="/assets/aistudio/Deepali_Minerals_Polymer_Showcase_bce816f1.png"
+                alt="Deepali Minerals — Industrial Minerals for Plastics, Polymers and Masterbatch"
+                class="dm-mineral-hero-img"
+                loading="eager"
+                decoding="async"
+              />
+            </div>
+            <div class="dm-hero-carousel-slide">
+              <img
+                src="/assets/aistudio/Deepali_Minerals_Construction_Materials_Banner_78a94937.png"
+                alt="Deepali Minerals — Industrial Minerals for Construction and Building Materials"
+                class="dm-mineral-hero-img"
+                loading="eager"
+                decoding="async"
+              />
+            </div>
+            <div class="dm-hero-carousel-slide" aria-hidden="true">
+              <img
+                src="/assets/aistudio/Deepali_Minerals_Paints_and_Pigments_08e8acc5.png"
+                alt=""
+                class="dm-mineral-hero-img"
+                loading="eager"
+                decoding="async"
+              />
+            </div>
+          </div>
           <div class="dm-mineral-hero-scrim"></div>
+        </div>
+
+        <div class="dm-hero-carousel-dots" role="tablist" aria-label="Hero banners">
+          <button type="button" class="dm-hero-carousel-dot is-active" data-hero-slide="0" aria-label="Show banner 1" aria-selected="true"></button>
+          <button type="button" class="dm-hero-carousel-dot" data-hero-slide="1" aria-label="Show banner 2" aria-selected="false"></button>
+          <button type="button" class="dm-hero-carousel-dot" data-hero-slide="2" aria-label="Show banner 3" aria-selected="false"></button>
+          <button type="button" class="dm-hero-carousel-dot" data-hero-slide="3" aria-label="Show banner 4" aria-selected="false"></button>
+          <button type="button" class="dm-hero-carousel-dot" data-hero-slide="4" aria-label="Show banner 5" aria-selected="false"></button>
         </div>
 
         <div class="shell dm-mineral-hero-inner">
@@ -1932,7 +1990,101 @@
     bindRfq();
     bindContactSplitForms();
     bindHeroVideoAudio();
+    bindHeroBannerCarousel();
     bindProductShowcaseTabs();
+  }
+
+  /* =========================================================================
+   * HERO BANNER HORIZONTAL AUTO-SCROLL CAROUSEL (5-SECOND INTERVAL)
+   * ========================================================================= */
+  function bindHeroBannerCarousel() {
+    const track = document.querySelector('[data-hero-carousel-track]');
+    if (!track) return;
+
+    const dots = Array.from(document.querySelectorAll('[data-hero-slide]'));
+    const totalSlides = 5;
+    const intervalMs = 5000;
+    let currentIndex = 0;
+    let timerId = null;
+    let isTransitioning = false;
+
+    const updateDots = (activeIdx) => {
+      const normalized = ((activeIdx % totalSlides) + totalSlides) % totalSlides;
+      dots.forEach((dot, i) => {
+        const isActive = i === normalized;
+        dot.classList.toggle('is-active', isActive);
+        dot.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      });
+    };
+
+    const setTrackPosition = (idx, animate) => {
+      track.style.transition = animate ? 'transform 0.85s cubic-bezier(0.22, 1, 0.36, 1)' : 'none';
+      track.style.transform = `translate3d(-${idx * 100}%, 0, 0)`;
+    };
+
+    const goToSlide = (targetIdx) => {
+      if (isTransitioning) return;
+      isTransitioning = true;
+      currentIndex = targetIdx;
+      updateDots(currentIndex);
+      setTrackPosition(currentIndex, true);
+    };
+
+    const advanceSlide = () => {
+      if (document.hidden) return;
+      if (currentIndex >= totalSlides) {
+        currentIndex = 0;
+        setTrackPosition(0, false);
+        void track.offsetWidth;
+      }
+      goToSlide(currentIndex + 1);
+    };
+
+    const startAutoScroll = () => {
+      if (timerId) clearInterval(timerId);
+      timerId = setInterval(advanceSlide, intervalMs);
+    };
+
+    track.addEventListener('transitionend', () => {
+      isTransitioning = false;
+      if (currentIndex >= totalSlides) {
+        currentIndex = 0;
+        setTrackPosition(0, false);
+      }
+    });
+
+    dots.forEach((dot) => {
+      dot.addEventListener('click', () => {
+        const idx = parseInt(dot.getAttribute('data-hero-slide'), 10);
+        if (Number.isNaN(idx) || idx === (currentIndex % totalSlides)) return;
+        isTransitioning = false;
+        if (currentIndex >= totalSlides) {
+          currentIndex = 0;
+          setTrackPosition(0, false);
+          void track.offsetWidth;
+        }
+        goToSlide(idx);
+        startAutoScroll();
+      });
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) {
+        isTransitioning = false;
+        if (currentIndex >= totalSlides) {
+          currentIndex = 0;
+          setTrackPosition(0, false);
+        }
+        startAutoScroll();
+      } else if (timerId) {
+        clearInterval(timerId);
+        timerId = null;
+      }
+    });
+
+    setTrackPosition(0, false);
+    updateDots(0);
+    startAutoScroll();
   }
 
   /* =========================================================================
