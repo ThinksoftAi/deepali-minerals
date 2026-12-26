@@ -110,7 +110,9 @@ export default defineConfig({
         products: resolve(__dirname, 'products/index.html'),
         industries: resolve(__dirname, 'industries/index.html'),
         about: resolve(__dirname, 'about.html'),
-        aboutDir: resolve(__dirname, 'about/index.html')
+        aboutDir: resolve(__dirname, 'about/index.html'),
+        contact: resolve(__dirname, 'contact.html'),
+        contactDir: resolve(__dirname, 'contact/index.html')
       }
     }
   }

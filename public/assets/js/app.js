@@ -151,6 +151,7 @@
   };
   const productsUrl = `${root}/products/`;
   const industriesUrl = `${root}/industries/`;
+  const contactUrl = `${root}/contact/`;
 
   /* =========================================================================
    * TITLE-MATCHED HERO PHOTOS & RESTORE CONTROLLER (PER-PAGE + SITE-WIDE)
@@ -249,121 +250,45 @@
         </div>
         <div class="hero-visual-toolbar">
           <span class="hero-visual-caption">${esc(caption)}</span>
-          <div class="hero-visual-actions">
-            <button type="button" class="hero-visual-btn" data-hero-toggle-page="${esc(pageKey)}">
-              Hide Hero Photo (Restore Classic)
-            </button>
-            <button type="button" class="hero-visual-btn hero-visual-btn-restore" data-hero-toggle-global>
-              Restore All Original Visuals
-            </button>
-          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderFullWidthIndustryHeroBanner({ pageKey, imgSrc, alt, backupSrc }) {
+    return `
+      <div class="industry-top-hero-banner" data-hero-visual-banner="${esc(pageKey)}">
+        <div class="industry-top-hero-photo-frame">
+          <img
+            src="${imgSrc}"
+            alt="${esc(alt)}"
+            data-photo-src="${imgSrc}"
+            ${backupSrc ? `data-backup-src="${backupSrc}"` : ''}
+            loading="eager"
+          />
         </div>
       </div>
     `;
   }
 
   function initVisualRestoreControls() {
-    const GLOBAL_KEY = 'dm_visual_restore_global';
-    const PAGES_KEY = 'dm_visual_restore_pages';
+    try {
+      localStorage.removeItem('dm_visual_restore_global');
+      localStorage.removeItem('dm_visual_restore_pages');
+    } catch (_) {}
 
-    const readGlobal = () => {
-      try {
-        return localStorage.getItem(GLOBAL_KEY) === '1';
-      } catch (_) {
-        return false;
-      }
-    };
-
-    const writeGlobal = (val) => {
-      try {
-        localStorage.setItem(GLOBAL_KEY, val ? '1' : '0');
-      } catch (_) {}
-    };
-
-    const readPages = () => {
-      try {
-        const raw = localStorage.getItem(PAGES_KEY);
-        const parsed = raw ? JSON.parse(raw) : {};
-        return (parsed && typeof parsed === 'object') ? parsed : {};
-      } catch (_) {
-        return {};
-      }
-    };
-
-    const writePages = (obj) => {
-      try {
-        localStorage.setItem(PAGES_KEY, JSON.stringify(obj));
-      } catch (_) {}
-    };
-
-    const applyVisualState = () => {
-      const isGlobal = readGlobal();
-      const hiddenPages = readPages();
-
-      if (document.body) {
-        document.body.classList.toggle('dm-restored-classic', isGlobal);
-      }
-
-      document.querySelectorAll('[data-hero-visual-banner]').forEach((banner) => {
-        const key = banner.getAttribute('data-hero-visual-banner') || '';
-        const isRestored = isGlobal || !!hiddenPages[key];
-        banner.classList.toggle('is-classic-restored', isRestored);
-
-        const pageBtn = banner.querySelector('[data-hero-toggle-page]');
-        if (pageBtn) {
-          pageBtn.textContent = isRestored ? 'Show Hero Photo' : 'Hide Hero Photo (Restore Classic)';
-          pageBtn.setAttribute('aria-pressed', isRestored ? 'true' : 'false');
-        }
-      });
-
-      document.querySelectorAll('[data-hero-toggle-global]').forEach((btn) => {
-        btn.textContent = isGlobal ? 'Show New Industry Photos' : 'Restore All Original Visuals';
-        btn.setAttribute('aria-pressed', isGlobal ? 'true' : 'false');
-      });
-
-      document.querySelectorAll('img[data-photo-src][data-backup-src]').forEach((img) => {
-        const target = isGlobal ? img.getAttribute('data-backup-src') : img.getAttribute('data-photo-src');
-        if (target && img.getAttribute('src') !== target) {
-          img.setAttribute('src', target);
-        }
-      });
-    };
-
-    document.querySelectorAll('[data-hero-toggle-page]').forEach((btn) => {
-      if (btn.dataset.restoreBound === '1') return;
-      btn.dataset.restoreBound = '1';
-      btn.addEventListener('click', () => {
-        const key = btn.getAttribute('data-hero-toggle-page') || '';
-        const isGlobal = readGlobal();
-        const hiddenPages = readPages();
-        if (isGlobal) {
-          // Switching a single page back to photo exits global classic mode while keeping other pages intact
-          writeGlobal(false);
-          delete hiddenPages[key];
-        } else if (hiddenPages[key]) {
-          delete hiddenPages[key];
-        } else {
-          hiddenPages[key] = true;
-        }
-        writePages(hiddenPages);
-        applyVisualState();
-      });
+    if (document.body) {
+      document.body.classList.remove('dm-restored-classic');
+    }
+    document.querySelectorAll('[data-hero-visual-banner]').forEach((banner) => {
+      banner.classList.remove('is-classic-restored');
     });
-
-    document.querySelectorAll('[data-hero-toggle-global]').forEach((btn) => {
-      if (btn.dataset.restoreBound === '1') return;
-      btn.dataset.restoreBound = '1';
-      btn.addEventListener('click', () => {
-        const nextGlobal = !readGlobal();
-        writeGlobal(nextGlobal);
-        if (!nextGlobal) {
-          writePages({});
-        }
-        applyVisualState();
-      });
+    document.querySelectorAll('img[data-photo-src]').forEach((img) => {
+      const target = img.getAttribute('data-photo-src');
+      if (target && img.getAttribute('src') !== target) {
+        img.setAttribute('src', target);
+      }
     });
-
-    applyVisualState();
   }
 
   function header() {
@@ -538,7 +463,7 @@
             <a href="${root}/#quality">Quality</a>
             <a href="${root}/#operations">Operations</a>
             <a href="${root}/#resources">Resources</a>
-            <a href="${root}/#contact">Contact Us</a>
+            <a href="${contactUrl}" class="${page === 'contact' ? 'active' : ''}">Contact Us</a>
           </nav>
 
           <div class="header-actions">
@@ -601,7 +526,7 @@
           <a href="${root}/#quality">Quality</a>
           <a href="${root}/#operations">Operations</a>
           <a href="${root}/#resources">Resources</a>
-          <a href="${root}/#contact">Contact Us</a>
+          <a href="${contactUrl}">Contact Us</a>
 
           <a class="mobile-whatsapp" href="${getWhatsAppUrl()}" target="_blank" rel="noopener noreferrer">
             ${whatsappIconSvg(18, 18)}
@@ -1035,7 +960,7 @@
         ${whatsappIconSvg(20, 20)}
         <span class="floating-label">WhatsApp Sales Desk</span>
       </a>
-      <footer class="footer" ${page === 'home' || page === 'about' ? 'id="site-footer-band"' : 'id="contact"'}>
+      <footer class="footer" ${page === 'home' || page === 'about' || page === 'contact' ? 'id="site-footer-band"' : 'id="contact"'}>
         <div class="shell footer-grid">
           <!-- COLUMN 1: DEEPALI MINERALS -->
           <div class="footer-col footer-col-brand">
@@ -1104,6 +1029,7 @@
               <a href="${root}/#operations">Operations &amp; Capabilities</a>
               <a href="${root}/#resources">Resources &amp; Guides</a>
               <a href="${productsUrl}">Product Catalogue</a>
+              <a href="${contactUrl}">Contact Us</a>
               <a href="${root}/#rfq">Enquire Now</a>
             </div>
           </div>
@@ -1650,7 +1576,6 @@
             </div>
             <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 0.6rem;">
               <a href="${industriesUrl}" class="text-link" style="color: #1769AA; font-weight: 700;">View All Industries &rarr;</a>
-              <button type="button" class="hero-visual-btn hero-visual-btn-restore" data-hero-toggle-global>Restore All Original Visuals</button>
             </div>
           </div>
 
@@ -1999,43 +1924,13 @@
       <!-- ====================================================================
            K. CONTACT AND ENQUIRY
            ==================================================================== -->
-      <section class="dm-band-offwhite" id="contact">
-        <div class="shell detail-grid" style="align-items: start;">
-          <div>
-            <span class="dm-section-kicker">COMMERCIAL DESK &middot; NEW DELHI</span>
-            <h2 class="dm-section-heading">Contact Us</h2>
-            <p class="dm-section-sub" style="margin-bottom: 1.5rem;">
-              Share your material, required grade, and delivery location to receive commercial pricing and documentation from our team.
-            </p>
-
-            <div style="background: #FFFFFF; border: 1px solid #E2E5E9; border-top: 2px solid #D8C3A5; border-radius: 6px; padding: 1.5rem; margin-bottom: 1.5rem;">
-              <ul class="dm-bullet-list">
-                <li><strong>Leadership:</strong> Mr. Neeraj Monga (CEO / Proprietor)</li>
-                <li><strong>Corporate Office:</strong> C-2/29 C Lawrence Road, Rampura / Keshav Puram, New Delhi &ndash; 110035, India</li>
-                <li><strong>Sales Helplines:</strong> <a href="tel:+919810516065" style="color: #1769AA; font-weight: 700;">+91 9810516065</a>, <a href="tel:+919810715129" style="color: #1769AA; font-weight: 700;">9810715129</a></li>
-                <li><strong>Email:</strong> <a href="mailto:info@deepaliminerals.in" style="color: #1769AA; font-weight: 700;">info@deepaliminerals.in</a></li>
-                <li><strong>GSTIN:</strong> 07AIMPM0458Q1ZL</li>
-                <li><strong>Business Hours:</strong> Monday &ndash; Saturday, 9:00 AM &ndash; 7:30 PM IST</li>
-              </ul>
-            </div>
-
-            <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
-              <a href="${getWhatsAppUrl('Hello Deepali Minerals, I would like to enquire about your industrial minerals and materials.')}" target="_blank" rel="noopener noreferrer" class="whatsapp-btn" style="border-radius: 4px;">
-                ${whatsappIconSvg(16, 16)}
-                <span>Enquire on WhatsApp</span>
-              </a>
-              <a href="tel:+919810516065" class="button alt" style="padding: 0.75rem 1.25rem; font-size: 0.82rem;">
-                Call Sales Desk
-              </a>
-            </div>
-          </div>
-
-          ${rfq()}
-        </div>
-      </section>
+      <div id="rfq"></div>
+      ${renderGetInTouchSplitBlock({ sectionId: 'contact' })}
+      ${renderEnquireNowDeskBlock()}
     `;
 
     bindRfq();
+    bindContactSplitForms();
     bindHeroVideoAudio();
     bindProductShowcaseTabs();
   }
@@ -2767,9 +2662,16 @@
       : [ind.subtitle];
 
     mainEl.innerHTML = `
-      <!-- 1. INDUSTRY DETAIL HERO BANNER -->
-      <section class="industry-detail-hero">
-        <div class="shell">
+      <!-- 1. INDUSTRY DETAIL HERO BANNER (FULL-WIDTH IMAGE ON TOP, TEXT BELOW) -->
+      <section class="industry-detail-hero industry-hero--top-image">
+        ${renderFullWidthIndustryHeroBanner({
+          pageKey: 'industry:' + ind.slug,
+          imgSrc: getIndustryImageSrc(ind.slug),
+          backupSrc: getBackupImageSrc(ind.slug),
+          alt: `${ind.name} — Industrial Sector Applications | Deepali Minerals`
+        })}
+
+        <div class="shell industry-hero-content-below">
           <!-- Breadcrumb Navigation Bar -->
           <div class="industry-breadcrumb-bar">
             <div class="industry-breadcrumb-links">
@@ -2825,14 +2727,6 @@
               </a>
             </div>
           </div>
-
-          ${renderHeroVisualBanner({
-            pageKey: 'industry:' + ind.slug,
-            imgSrc: getIndustryImageSrc(ind.slug),
-            backupSrc: getBackupImageSrc(ind.slug),
-            alt: `${ind.name} — Industrial Sector Applications | Deepali Minerals`,
-            caption: `Sector Visual · ${ind.name}`
-          })}
         </div>
       </section>
 
@@ -3044,9 +2938,15 @@
     ]);
 
     mainEl.innerHTML = `
-      <!-- 1. HUB HERO BANNER -->
-      <section class="industry-hub-hero">
-        <div class="shell">
+      <!-- 1. HUB HERO BANNER (FULL-WIDTH IMAGE ON TOP, TEXT BELOW) -->
+      <section class="industry-hub-hero industry-hero--top-image">
+        ${renderFullWidthIndustryHeroBanner({
+          pageKey: 'industries-hub',
+          imgSrc: `${root}/assets/images/industries/industries-hub-hero.webp`,
+          alt: 'Industrial Manufacturing Sectors Supplied by Deepali Minerals'
+        })}
+
+        <div class="shell industry-hero-content-below">
           <span class="industry-hub-badge">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 14 14"/></svg>
             <span>Application Directory &middot; Manufacturing Sectors</span>
@@ -3069,13 +2969,6 @@
               <div class="industry-hub-stat-lbl">B2B Industrial Supply Track Record</div>
             </div>
           </div>
-
-          ${renderHeroVisualBanner({
-            pageKey: 'industries-hub',
-            imgSrc: `${root}/assets/images/industries/industries-hub-hero.webp`,
-            alt: 'Industrial Manufacturing Sectors Supplied by Deepali Minerals',
-            caption: 'Directory Visual · Manufacturing Sectors'
-          })}
         </div>
       </section>
 
@@ -4467,6 +4360,386 @@ ${notesVal ? 'Notes: ' + notesVal : ''}`;
     initBackToTop();
   }
 
+  /* =========================================================================
+   * CONTACT US PAGE & SHARED CONTACT MODULES
+   * ========================================================================= */
+  function renderGetInTouchSplitBlock(opts = {}) {
+    const sectionId = opts.sectionId ? ` id="${esc(opts.sectionId)}"` : '';
+    const arrowCircleSvg = `
+      <svg class="dm-contact-mode-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"></circle>
+        <polyline points="12 16 16 12 12 8"></polyline>
+        <line x1="8" y1="12" x2="16" y2="12"></line>
+      </svg>
+    `;
+
+    return `
+      <section class="dm-contact-split-section"${sectionId} aria-label="Get In Touch">
+        <div class="dm-contact-split-grid">
+          <!-- Left Deep Cobalt Blue Panel -->
+          <div class="dm-contact-blue-panel">
+            <div class="dm-contact-blue-inner">
+              <h2 class="dm-contact-blue-title">GET IN TOUCH</h2>
+
+              <div class="dm-contact-mode-list" role="tablist" aria-label="Enquiry Category">
+                <button type="button" class="dm-contact-mode-btn is-active" role="tab" aria-selected="true" data-contact-mode="Ask our Company" data-company-placeholder="Company" data-message-placeholder="Message">
+                  ${arrowCircleSvg}
+                  <span>Ask our Company</span>
+                </button>
+                <button type="button" class="dm-contact-mode-btn" role="tab" aria-selected="false" data-contact-mode="Partner With Us" data-company-placeholder="Company / Distribution Firm" data-message-placeholder="Share your partnership or bulk supply requirements...">
+                  ${arrowCircleSvg}
+                  <span>Partner With Us</span>
+                </button>
+                <button type="button" class="dm-contact-mode-btn" role="tab" aria-selected="false" data-contact-mode="Apply for Job" data-company-placeholder="Current Role / Experience" data-message-placeholder="Tell us about your role, background, and availability...">
+                  ${arrowCircleSvg}
+                  <span>Apply for Job</span>
+                </button>
+              </div>
+
+              <div class="dm-contact-blue-meta">
+                <p>Deepali Minerals &middot; C-2/29 C Lawrence Road, Keshav Puram, New Delhi &ndash; 110035</p>
+                <p>Mon&ndash;Sat, 9:00 AM &ndash; 7:30 PM IST &middot; <a href="tel:+919810516065">+91 9810516065</a></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Clean Bordered Form Panel -->
+          <div class="dm-contact-form-panel">
+            <div class="dm-contact-form-frame">
+              <form class="dm-contact-split-form" data-contact-split-form novalidate>
+                <input type="hidden" name="enquiryType" value="Ask our Company" />
+
+                <div class="dm-contact-active-context">
+                  <span data-contact-context-label>Ask our Company</span>
+                </div>
+
+                <div class="dm-contact-field">
+                  <label class="sr-only" for="dm-git-name">Name</label>
+                  <input id="dm-git-name" name="name" type="text" placeholder="Name" autocomplete="name" required />
+                </div>
+
+                <div class="dm-contact-field">
+                  <label class="sr-only" for="dm-git-email">Email</label>
+                  <input id="dm-git-email" name="email" type="email" placeholder="Email" autocomplete="email" required />
+                </div>
+
+                <div class="dm-contact-field">
+                  <label class="sr-only" for="dm-git-number">Number</label>
+                  <input id="dm-git-number" name="number" type="tel" placeholder="Number" autocomplete="tel" required />
+                </div>
+
+                <div class="dm-contact-field">
+                  <label class="sr-only" for="dm-git-company">Company</label>
+                  <input id="dm-git-company" name="company" type="text" placeholder="Company" autocomplete="organization" />
+                </div>
+
+                <div class="dm-contact-field">
+                  <label class="sr-only" for="dm-git-message">Message</label>
+                  <textarea id="dm-git-message" name="message" rows="5" placeholder="Message" required></textarea>
+                </div>
+
+                <div class="dm-contact-form-error" data-form-error role="alert" style="display: none;"></div>
+
+                <button type="submit" class="dm-contact-send-btn">Send</button>
+
+                <div class="dm-contact-form-feedback" data-form-feedback style="display: none;"></div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    `;
+  }
+
+  function renderEnquireNowDeskBlock() {
+    const company = (data && data.company) || {};
+    const phone = '+91-9810516065';
+    const email = company.emailSales || 'info@deepaliminerals.in';
+
+    return `
+      <section class="dm-enquire-section" aria-label="Enquire Now">
+        <div class="shell dm-enquire-grid">
+          <!-- Left Support Specialist Visual -->
+          <div class="dm-enquire-visual">
+            <img
+              src="${root}/assets/images/brand/contact-support-representative.webp"
+              alt="Deepali Minerals Customer Support &amp; Commercial Desk Specialist"
+              loading="lazy"
+              referrerpolicy="no-referrer"
+            />
+          </div>
+
+          <!-- Right Enquire Now Form -->
+          <div class="dm-enquire-form-col">
+            <h2 class="dm-enquire-heading">
+              <span class="dm-enquire-accent">Enquire</span> <span class="dm-enquire-dark">Now</span>
+            </h2>
+
+            <div class="dm-enquire-direct-row">
+              <a href="tel:+919810516065" class="dm-enquire-direct-link">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/></svg>
+                <span>${esc(phone)}</span>
+              </a>
+              <a href="mailto:${esc(email)}" class="dm-enquire-direct-link">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                <span>${esc(email)}</span>
+              </a>
+            </div>
+
+            <form class="dm-enquire-form" data-enquire-desk-form novalidate>
+              <div class="dm-enquire-name-row">
+                <div class="dm-enquire-field">
+                  <label class="sr-only" for="dm-enq-first">First Name</label>
+                  <input id="dm-enq-first" name="firstName" type="text" placeholder="First Name" autocomplete="given-name" required />
+                </div>
+                <div class="dm-enquire-field">
+                  <label class="sr-only" for="dm-enq-last">Last Name</label>
+                  <input id="dm-enq-last" name="lastName" type="text" placeholder="Last Name" autocomplete="family-name" required />
+                </div>
+              </div>
+
+              <div class="dm-enquire-field">
+                <label class="sr-only" for="dm-enq-subject">Subject</label>
+                <input id="dm-enq-subject" name="subject" type="text" placeholder="Subject" required />
+              </div>
+
+              <div class="dm-enquire-field">
+                <label class="sr-only" for="dm-enq-msg">Your message</label>
+                <textarea id="dm-enq-msg" name="message" rows="4" placeholder="Your message..." required></textarea>
+              </div>
+
+              <div class="dm-contact-form-error" data-form-error role="alert" style="display: none;"></div>
+
+              <div class="dm-enquire-submit-wrap">
+                <button type="submit" class="dm-enquire-submit-btn">Submit Now</button>
+              </div>
+
+              <div class="dm-contact-form-feedback" data-form-feedback style="display: none;"></div>
+            </form>
+          </div>
+        </div>
+      </section>
+    `;
+  }
+
+  function bindContactSplitForms() {
+    const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    // 1. Bind interactive GET IN TOUCH split sections
+    document.querySelectorAll('.dm-contact-split-section').forEach((section) => {
+      if (section.dataset.contactBound === '1') return;
+      section.dataset.contactBound = '1';
+
+      const modeBtns = section.querySelectorAll('.dm-contact-mode-btn');
+      const form = section.querySelector('[data-contact-split-form]');
+      if (!form) return;
+
+      const typeInput = form.querySelector('input[name="enquiryType"]');
+      const contextLabel = form.querySelector('[data-contact-context-label]');
+      const companyInput = form.querySelector('input[name="company"]');
+      const messageInput = form.querySelector('textarea[name="message"]');
+      const errorEl = form.querySelector('[data-form-error]');
+      const feedbackEl = form.querySelector('[data-form-feedback]');
+      const sendBtn = form.querySelector('.dm-contact-send-btn');
+
+      modeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          modeBtns.forEach((b) => {
+            b.classList.remove('is-active');
+            b.setAttribute('aria-selected', 'false');
+          });
+          btn.classList.add('is-active');
+          btn.setAttribute('aria-selected', 'true');
+
+          const mode = btn.getAttribute('data-contact-mode') || 'Ask our Company';
+          if (typeInput) typeInput.value = mode;
+          if (contextLabel) contextLabel.textContent = mode;
+          if (companyInput) companyInput.placeholder = btn.getAttribute('data-company-placeholder') || 'Company';
+          if (messageInput) messageInput.placeholder = btn.getAttribute('data-message-placeholder') || 'Message';
+        });
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fd = new FormData(form);
+        const enquiryType = String(fd.get('enquiryType') || 'Ask our Company').trim();
+        const name = String(fd.get('name') || '').trim();
+        const email = String(fd.get('email') || '').trim();
+        const number = String(fd.get('number') || '').trim();
+        const company = String(fd.get('company') || '').trim();
+        const message = String(fd.get('message') || '').trim();
+
+        if (!name || !email || !number || !message) {
+          if (errorEl) {
+            errorEl.textContent = 'Please fill in your Name, Email, Number, and Message before sending.';
+            errorEl.style.display = 'block';
+          }
+          return;
+        }
+        if (!emailRe.test(email)) {
+          if (errorEl) {
+            errorEl.textContent = 'Please enter a valid email address.';
+            errorEl.style.display = 'block';
+          }
+          return;
+        }
+        if (errorEl) errorEl.style.display = 'none';
+
+        const refId = `DM-INQ-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
+        const waMsg = `*Deepali Minerals — ${enquiryType}*\nRef: ${refId}\nName: ${name}\nEmail: ${email}\nPhone: ${number}${company ? `\nCompany / Role: ${company}` : ''}\nMessage: ${message}`;
+        const waUrl = getWhatsAppUrl(waMsg);
+
+        if (feedbackEl) {
+          feedbackEl.style.display = 'block';
+          feedbackEl.innerHTML = `
+            <div class="dm-contact-success-box">
+              <strong>Enquiry Received &middot; Ref ${esc(refId)}</strong>
+              <p>Thank you, ${esc(name)}. Your "${esc(enquiryType)}" request has been logged for our New Delhi commercial desk.</p>
+              <div class="dm-contact-success-actions">
+                <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="whatsapp-btn">
+                  ${whatsappIconSvg(15, 15)}
+                  <span>Send on WhatsApp</span>
+                </a>
+                <button type="button" class="dm-contact-reset-btn" data-reset-contact-form>Send Another Message</button>
+              </div>
+            </div>
+          `;
+          if (sendBtn) sendBtn.style.display = 'none';
+
+          const resetBtn = feedbackEl.querySelector('[data-reset-contact-form]');
+          if (resetBtn) {
+            resetBtn.addEventListener('click', () => {
+              form.reset();
+              if (typeInput) typeInput.value = enquiryType;
+              feedbackEl.style.display = 'none';
+              if (sendBtn) sendBtn.style.display = '';
+            });
+          }
+        }
+      });
+    });
+
+    // 2. Bind Enquire Now Desk Forms
+    document.querySelectorAll('[data-enquire-desk-form]').forEach((form) => {
+      if (form.dataset.enquireBound === '1') return;
+      form.dataset.enquireBound = '1';
+
+      const errorEl = form.querySelector('[data-form-error]');
+      const feedbackEl = form.querySelector('[data-form-feedback]');
+      const submitBtn = form.querySelector('.dm-enquire-submit-btn');
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fd = new FormData(form);
+        const firstName = String(fd.get('firstName') || '').trim();
+        const lastName = String(fd.get('lastName') || '').trim();
+        const subject = String(fd.get('subject') || '').trim();
+        const message = String(fd.get('message') || '').trim();
+
+        if (!firstName || !subject || !message) {
+          if (errorEl) {
+            errorEl.textContent = 'Please enter your First Name, Subject, and Message.';
+            errorEl.style.display = 'block';
+          }
+          return;
+        }
+        if (errorEl) errorEl.style.display = 'none';
+
+        const fullName = [firstName, lastName].filter(Boolean).join(' ');
+        const refId = `DM-ENQ-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
+        const waMsg = `*Deepali Minerals — Quick Enquiry*\nRef: ${refId}\nName: ${fullName}\nSubject: ${subject}\nMessage: ${message}`;
+        const waUrl = getWhatsAppUrl(waMsg);
+
+        if (feedbackEl) {
+          feedbackEl.style.display = 'block';
+          feedbackEl.innerHTML = `
+            <div class="dm-contact-success-box">
+              <strong>Enquiry Submitted &middot; Ref ${esc(refId)}</strong>
+              <p>Thank you, ${esc(fullName)}. Our team will review "${esc(subject)}" and get back to you promptly.</p>
+              <div class="dm-contact-success-actions">
+                <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="whatsapp-btn">
+                  ${whatsappIconSvg(15, 15)}
+                  <span>Continue on WhatsApp</span>
+                </a>
+                <button type="button" class="dm-contact-reset-btn" data-reset-enquire-form>New Enquiry</button>
+              </div>
+            </div>
+          `;
+          if (submitBtn) submitBtn.style.display = 'none';
+
+          const resetBtn = feedbackEl.querySelector('[data-reset-enquire-form]');
+          if (resetBtn) {
+            resetBtn.addEventListener('click', () => {
+              form.reset();
+              feedbackEl.style.display = 'none';
+              if (submitBtn) submitBtn.style.display = '';
+            });
+          }
+        }
+      });
+    });
+  }
+
+  function contact() {
+    const mainEl = document.querySelector('#main');
+    if (!mainEl) return;
+
+    updateSeoMeta({
+      title: 'Contact Us | Deepali Minerals',
+      description: 'Get in touch with Deepali Minerals in New Delhi for industrial minerals, bulk supply partnerships, product quotations, and career enquiries.',
+      canonical: 'https://www.deepaliminerals.com/contact/',
+      ogType: 'website',
+      ogImage: 'https://www.deepaliminerals.com/assets/images/brand/logo.png'
+    });
+
+    setBreadcrumbsJsonLd([
+      { name: 'Home', url: 'https://www.deepaliminerals.com/' },
+      { name: 'Contact Us', url: 'https://www.deepaliminerals.com/contact/' }
+    ]);
+
+    mainEl.innerHTML = `
+      <!-- TOP FULL-WIDTH CONTACT US HERO BANNER -->
+      <section class="dm-contact-top-banner" aria-label="Contact Us — Deepali Minerals">
+        <img
+          src="${root}/assets/images/brand/contact-us-hero-banner.webp"
+          alt="Deepali Minerals Contact Us — Product Information, Applications, Quotations and Business Enquiries"
+          loading="eager"
+          referrerpolicy="no-referrer"
+        />
+      </section>
+
+      ${renderGetInTouchSplitBlock({ sectionId: 'contact' })}
+      ${renderEnquireNowDeskBlock()}
+
+      <!-- CORPORATE OFFICE & COMMERCIAL DESK STRIP -->
+      <section class="dm-contact-info-section">
+        <div class="shell dm-contact-info-grid">
+          <div class="dm-contact-info-col">
+            <h3 class="dm-contact-info-title">Registered Corporate Office</h3>
+            <p>C-2/29 C Lawrence Road, Rampura / Keshav Puram, New Delhi &ndash; 110035, India</p>
+            <p class="dm-contact-info-meta">GSTIN: 07AIMPM0458Q1ZL &middot; Established 2004</p>
+          </div>
+          <div class="dm-contact-info-col">
+            <h3 class="dm-contact-info-title">Commercial Sales Desk</h3>
+            <p>Mr. Neeraj Monga (CEO / Proprietor)</p>
+            <p class="dm-contact-info-meta">
+              <a href="tel:+919810516065">+91 9810516065</a> &middot;
+              <a href="tel:+919810715129">+91 9810715129</a>
+            </p>
+          </div>
+          <div class="dm-contact-info-col">
+            <h3 class="dm-contact-info-title">Email &amp; Business Hours</h3>
+            <p><a href="mailto:info@deepaliminerals.in">info@deepaliminerals.in</a></p>
+            <p class="dm-contact-info-meta">Monday &ndash; Saturday, 9:00 AM &ndash; 7:30 PM IST</p>
+          </div>
+        </div>
+      </section>
+    `;
+
+    bindContactSplitForms();
+    initBackToTop();
+  }
+
   // App initialization
   header();
   footer();
@@ -4475,6 +4748,7 @@ ${notesVal ? 'Notes: ' + notesVal : ''}`;
   if (page === 'products') products();
   if (page === 'product') product();
   if (page === 'about') about();
+  if (page === 'contact') contact();
   initVisualRestoreControls();
   initGlobalDMInteractiveLogos();
 
