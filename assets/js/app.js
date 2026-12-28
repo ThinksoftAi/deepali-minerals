@@ -2237,9 +2237,7 @@
     }
 
     // FULLSCREEN THEATER CONTROLLER
-    const openTheater = () => {
-      if (video) enableSound();
-
+    const ensureTheater = () => {
       let theaterEl = document.querySelector('#hero-fullscreen-theater');
       if (!theaterEl) {
         theaterEl = document.createElement('div');
@@ -2250,7 +2248,8 @@
         theaterEl.setAttribute('aria-label', 'Deepali Minerals Overview Video');
 
         const rootPath = document.body.getAttribute('data-root') || '.';
-        const videoSrc = `${rootPath}/hero%20video%20DM%20watermark%20(1).mp4`;
+        const videoSrc = `${rootPath}/assets/video/deepali-minerals-overview.mp4`;
+        const posterSrc = `${rootPath}/assets/video/deepali-minerals-overview-poster.jpg`;
 
         theaterEl.innerHTML = `
           <div class="video-theater-header">
@@ -2266,7 +2265,7 @@
             </button>
           </div>
           <div class="video-theater-body">
-            <video class="video-theater-player" controls autoplay playsinline preload="auto">
+            <video class="video-theater-player" controls playsinline preload="auto" poster="${posterSrc}">
               <source src="${videoSrc}" type="video/mp4" />
             </video>
           </div>
@@ -2292,7 +2291,13 @@
           }
         });
       }
+      return theaterEl;
+    };
 
+    const openTheater = () => {
+      if (video) enableSound();
+
+      const theaterEl = ensureTheater();
       const theaterVideo = theaterEl.querySelector('.video-theater-player');
       if (theaterVideo) {
         try {
@@ -2329,6 +2334,9 @@
     };
 
     fullscreenTriggers.forEach(btn => {
+      // Pre-warm fast-start stream metadata/initial frames on hover or focus so playback starts instantly
+      btn.addEventListener('pointerenter', () => ensureTheater(), { once: true });
+      btn.addEventListener('focus', () => ensureTheater(), { once: true });
       btn.addEventListener('click', (e) => {
         e.preventDefault();
         e.stopPropagation();
