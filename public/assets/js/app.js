@@ -1055,6 +1055,10 @@
                 <span>${company.headquarters || 'C-2/29 C Lawrence Road, Rampura / Keshav Puram, New Delhi - 110035'}</span>
               </p>
               <p style="margin-top: .6rem;">
+                <strong class="footer-lbl">Dispatch Hub:</strong><br />
+                <span>${company.dispatchHub || 'Mundka, New Delhi'}</span>
+              </p>
+              <p style="margin-top: .6rem;">
                 <strong class="footer-lbl">Business Hours:</strong><br />
                 <span>${company.businessHours || 'Monday – Saturday: 9:00 AM – 7:30 PM IST'}</span>
               </p>
@@ -1551,13 +1555,13 @@
         <div class="shell dm-about-split">
           <div class="dm-about-media-frame">
             <img
-              src="${root}/assets/images/brand/home-about-facility-certifications.png"
-              alt="Deepali Minerals Facility, Industrial Mineral Powders, and ISO 9001:2015 &amp; ISO 14001:2015 Certifications"
+              src="${root}/assets/images/brand/home-about-facility-certifications-v2.jpg"
+              alt="Deepali Minerals Facility, Industrial Mineral Powders, and ISO 9001:2015 &amp; ISO 14001:2015 Certifications — Office at Lawrence Road &amp; Dispatch Hub at Mundka, New Delhi"
               loading="lazy"
               decoding="async"
             />
             <div class="dm-about-caption">
-              <span>Corporate Office: Lawrence Road, New Delhi</span>
+              <span>Office: Lawrence Road &middot; Dispatch Hub: Mundka, New Delhi</span>
               <span>ISO 9001:2015 &amp; ISO 14001:2015 Certified</span>
             </div>
           </div>
@@ -1570,7 +1574,7 @@
             </p>
             <ul class="dm-bullet-list" style="margin-bottom: 1.75rem;">
               <li><strong>Certified Systems:</strong> ISO 9001:2015 and ISO 14001:2015 certified.</li>
-              <li><strong>Responsive Commercial Desk:</strong> Coordinated warehousing, sample support, and dispatch from Lawrence Road, New Delhi.</li>
+              <li><strong>Responsive Commercial Desk:</strong> Corporate office at Lawrence Road and coordinated warehousing &amp; dispatch hub at Mundka, New Delhi.</li>
             </ul>
             <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center;">
               <a href="${root}/about.html" class="button" style="padding: 0.8rem 1.55rem; font-size: 0.86rem;">Read More &rarr;</a>
@@ -1726,36 +1730,23 @@
               <h2 class="dm-section-heading">Sourcing, Handling &amp; Dispatch Coordination</h2>
             </div>
             <p class="dm-section-sub" style="margin: 0;">
-              Structured B2B trading operations coordinated from our corporate office in Lawrence Road, New Delhi.
+              Structured B2B trading operations from our Lawrence Road corporate office and Mundka dispatch hub, New Delhi.
             </p>
           </div>
+        </div>
 
-          <!-- Operations & Capabilities Visual Row -->
-          <div class="dm-ops-photo-row">
-            <div class="dm-ops-photo-card">
-              <img
-                src="${root}/assets/images/brand/operations-workflow-banner.png"
-                alt="Deepali Minerals Operations Workflow — Sourcing, Warehousing, Packaging, Documentation and Dispatch"
-                loading="lazy"
-                decoding="async"
-              />
-              <div class="dm-ops-photo-caption">
-                <strong>End-to-End Workflow:</strong> Sourcing, warehousing, moisture-protected packaging, documentation, and dispatch coordination.
-              </div>
-            </div>
-            <div class="dm-ops-photo-card">
-              <img
-                src="${root}/assets/images/brand/operations-capabilities-banner.png"
-                alt="Deepali Minerals Operations &amp; Capabilities — Sourcing &amp; Procurement, Handling &amp; Storage, Packaging, and Dispatch Coordination"
-                loading="lazy"
-                decoding="async"
-              />
-              <div class="dm-ops-photo-caption">
-                <strong>Lawrence Road Dispatch Hub:</strong> Coordinated handling, branded sack storage, and pan-India road transport across industrial corridors.
-              </div>
-            </div>
-          </div>
+        <!-- Single Unified Full-Width Operations & Capabilities Banner -->
+        <div class="dm-ops-fullbleed-banner">
+          <img
+            src="${root}/assets/images/brand/operations-unified-banner-v3.jpg"
+            alt="Deepali Minerals Operations &amp; Capabilities — Corporate Office at Lawrence Road &amp; Dispatch Hub at Mundka, New Delhi: Sourcing, Warehousing, Branded Packaging, Documentation, and Dispatch"
+            loading="lazy"
+            decoding="async"
+            referrerpolicy="no-referrer"
+          />
+        </div>
 
+        <div class="shell">
           <!-- 6 Verified Operational Activities in Concise Bullet Points -->
           <div class="dm-ops-grid">
             <div class="dm-ops-card">
@@ -1802,7 +1793,7 @@
               <span class="dm-ops-step">05 / STORAGE</span>
               <h3>Storage</h3>
               <ul class="dm-bullet-list dm-bullet-list--compact">
-                <li>Covered dry storage managed from Lawrence Road, New Delhi.</li>
+                <li>Covered dry storage managed at our Mundka dispatch hub, New Delhi.</li>
                 <li>Clean lot segregation to prevent cross-contamination.</li>
                 <li>Buffer inventory maintained for recurring industrial requirements.</li>
               </ul>
@@ -1812,7 +1803,7 @@
               <span class="dm-ops-step">06 / DISPATCH</span>
               <h3>Dispatch</h3>
               <ul class="dm-bullet-list dm-bullet-list--compact">
-                <li>Prompt local NCR dispatches and scheduled pan-India freight.</li>
+                <li>Prompt local NCR dispatches and scheduled pan-India freight from our Mundka dispatch hub, New Delhi.</li>
                 <li>Support for trial sample lots, part-loads, and full truckloads.</li>
                 <li>Complete GST invoicing, e-way bills, and delivery documentation.</li>
               </ul>
@@ -2268,7 +2259,7 @@
               <span style="background: rgba(216,195,165,0.2); border: 1px solid #D8C3A5; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.68rem; font-weight: 700; color: #E9DDC9;">DEEPALI MINERALS</span>
               <div>
                 <h3>Industrial Minerals</h3>
-                <span>Corporate Office &middot; Lawrence Road, New Delhi</span>
+                <span>Corporate Office: Lawrence Road &middot; Dispatch Hub: Mundka, New Delhi</span>
               </div>
             </div>
             <button type="button" class="video-theater-close-btn" id="btn-close-theater" aria-label="Close Video">
@@ -3001,7 +2992,7 @@
               <ul class="dm-bullet-list dm-bullet-list--compact">
                 <li><strong>Sourcing Network:</strong> Established quarry partnerships across Rajasthan and Gujarat.</li>
                 <li><strong>Quality Checks:</strong> Particle fineness, whiteness, and batch suitability reviewed per order.</li>
-                <li><strong>Commercial Coordination:</strong> Managed from Lawrence Road, Keshav Puram, New Delhi.</li>
+                <li><strong>Commercial &amp; Dispatch:</strong> Office at Lawrence Road &amp; Dispatch Hub at Mundka, New Delhi.</li>
                 <li><strong>Certified Systems:</strong> ISO 9001:2015 &amp; ISO 14001:2015 certified.</li>
               </ul>
             </div>
@@ -3024,6 +3015,7 @@
                 <li><strong>Phone:</strong> <a href="tel:+919810516065" style="color: #1769AA; font-weight: 600;">+91 9810516065</a> / <a href="tel:+919810715129" style="color: #1769AA; font-weight: 600;">+91 9810715129</a></li>
                 <li><strong>Email:</strong> <a href="mailto:info@deepaliminerals.in" style="color: #1769AA;">info@deepaliminerals.in</a></li>
                 <li><strong>Office:</strong> C2/29C Lawrence Road, Keshav Puram, Delhi-110035</li>
+                <li><strong>Dispatch Hub:</strong> Mundka, New Delhi</li>
                 <li><strong>GSTIN:</strong> 07AIMPM0458Q1ZL</li>
               </ul>
             </div>
@@ -3440,7 +3432,7 @@
             <span style="color: #D8C3A5;">&bull;</span>
             <span>ISO 9001:2015 &amp; ISO 14001:2015 Certified</span>
             <span style="color: #D8C3A5;">&bull;</span>
-            <span>Lawrence Road, New Delhi</span>
+            <span>Office: Lawrence Road &middot; Dispatch Hub: Mundka, New Delhi</span>
           </div>
 
           ${renderHeroVisualBanner({
@@ -3797,8 +3789,8 @@
                   <span class="product-spec-quick-val">ISO 9001:2015 &middot; 14001</span>
                 </div>
                 <div class="product-spec-quick-item">
-                  <span class="product-spec-quick-label">Corporate Office</span>
-                  <span class="product-spec-quick-val">Lawrence Road, Delhi</span>
+                  <span class="product-spec-quick-label">Office &amp; Dispatch</span>
+                  <span class="product-spec-quick-val">Lawrence Road &middot; Mundka</span>
                 </div>
               </div>
 
@@ -4107,6 +4099,7 @@
                 <li><strong>Phone:</strong> <a href="tel:+919810516065" style="color: #1769AA; font-weight: 600;">+91 9810516065</a>, <a href="tel:+919810715129" style="color: #1769AA; font-weight: 600;">+91 9810715129</a></li>
                 <li><strong>Email:</strong> <a href="mailto:info@deepaliminerals.in" style="color: #1769AA; font-weight: 600;">info@deepaliminerals.in</a></li>
                 <li><strong>Office:</strong> C2/29C Lawrence Road, Keshav Puram, Delhi-110035</li>
+                <li><strong>Dispatch Hub:</strong> Mundka, New Delhi</li>
                 <li><strong>GSTIN:</strong> 07AIMPM0458Q1ZL</li>
               </ul>
             </div>
@@ -4555,8 +4548,8 @@ ${notesVal ? 'Notes: ' + notesVal : ''}`;
               </div>
 
               <div class="dm-contact-blue-meta">
-                <p>Deepali Minerals &middot; C-2/29 C Lawrence Road, Keshav Puram, New Delhi &ndash; 110035</p>
-                <p>Mon&ndash;Sat, 9:00 AM &ndash; 7:30 PM IST &middot; <a href="tel:+919810516065">+91 9810516065</a></p>
+                <p>Corporate Office: C-2/29 C Lawrence Road, Keshav Puram, New Delhi &ndash; 110035</p>
+                <p>Dispatch Hub: Mundka, New Delhi &middot; Mon&ndash;Sat, 9:00 AM &ndash; 7:30 PM IST &middot; <a href="tel:+919810516065">+91 9810516065</a></p>
               </div>
             </div>
           </div>
@@ -4654,6 +4647,11 @@ ${notesVal ? 'Notes: ' + notesVal : ''}`;
                   <label class="sr-only" for="dm-enq-last">Last Name</label>
                   <input id="dm-enq-last" name="lastName" type="text" placeholder="Last Name" autocomplete="family-name" required />
                 </div>
+              </div>
+
+              <div class="dm-enquire-field">
+                <label class="sr-only" for="dm-enq-phone">Phone Number</label>
+                <input id="dm-enq-phone" name="phone" type="tel" placeholder="Phone Number" autocomplete="tel" required />
               </div>
 
               <div class="dm-enquire-field">
@@ -4791,12 +4789,13 @@ ${notesVal ? 'Notes: ' + notesVal : ''}`;
         const fd = new FormData(form);
         const firstName = String(fd.get('firstName') || '').trim();
         const lastName = String(fd.get('lastName') || '').trim();
+        const phone = String(fd.get('phone') || '').trim();
         const subject = String(fd.get('subject') || '').trim();
         const message = String(fd.get('message') || '').trim();
 
-        if (!firstName || !subject || !message) {
+        if (!firstName || !phone || !subject || !message) {
           if (errorEl) {
-            errorEl.textContent = 'Please enter your First Name, Subject, and Message.';
+            errorEl.textContent = 'Please enter your First Name, Phone Number, Subject, and Message.';
             errorEl.style.display = 'block';
           }
           return;
@@ -4805,7 +4804,7 @@ ${notesVal ? 'Notes: ' + notesVal : ''}`;
 
         const fullName = [firstName, lastName].filter(Boolean).join(' ');
         const refId = `DM-ENQ-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
-        const waMsg = `*Deepali Minerals — Quick Enquiry*\nRef: ${refId}\nName: ${fullName}\nSubject: ${subject}\nMessage: ${message}`;
+        const waMsg = `*Deepali Minerals — Quick Enquiry*\nRef: ${refId}\nName: ${fullName}\nPhone: ${phone}\nSubject: ${subject}\nMessage: ${message}`;
         const waUrl = getWhatsAppUrl(waMsg);
 
         if (feedbackEl) {
@@ -4873,9 +4872,9 @@ ${notesVal ? 'Notes: ' + notesVal : ''}`;
       <section class="dm-contact-info-section">
         <div class="shell dm-contact-info-grid">
           <div class="dm-contact-info-col">
-            <h3 class="dm-contact-info-title">Registered Corporate Office</h3>
-            <p>C-2/29 C Lawrence Road, Rampura / Keshav Puram, New Delhi &ndash; 110035, India</p>
-            <p class="dm-contact-info-meta">GSTIN: 07AIMPM0458Q1ZL &middot; Established 2004</p>
+            <h3 class="dm-contact-info-title">Corporate Office &amp; Dispatch Hub</h3>
+            <p><strong>Office:</strong> C-2/29 C Lawrence Road, Rampura / Keshav Puram, New Delhi &ndash; 110035, India</p>
+            <p class="dm-contact-info-meta"><strong>Dispatch Hub:</strong> Mundka, New Delhi &middot; GSTIN: 07AIMPM0458Q1ZL &middot; Est. 2004</p>
           </div>
           <div class="dm-contact-info-col">
             <h3 class="dm-contact-info-title">Commercial Sales Desk</h3>

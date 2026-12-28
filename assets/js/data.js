@@ -15,6 +15,7 @@
     tagline: 'Industrial materials, clearly connected.',
     establishedYear: 2004,
     headquarters: 'C2/29C Lawrence Road, Keshav Puram, Delhi-110035',
+    dispatchHub: 'Mundka, New Delhi',
     phonePrimary: '9810516065',
     phoneSecondary: '9810715129',
     phoneOffice: '9810715129',

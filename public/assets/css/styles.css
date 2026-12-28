@@ -7870,12 +7870,14 @@ html, body {
 /* 4. Full-Bleed Industrial Mineral Photographic Hero */
 .dm-mineral-hero {
   position: relative;
-  min-height: 580px;
+  width: 100%;
+  aspect-ratio: 3 / 1;
+  min-height: 0;
   display: flex;
   align-items: center;
   overflow: hidden;
-  background-color: #252F3D;
-  padding: 5.5rem 0 5rem !important;
+  background-color: #FFFFFF;
+  padding: clamp(1.5rem, 3vw, 2.75rem) 0 !important;
 }
 
 .dm-mineral-hero-media {
@@ -7904,21 +7906,13 @@ html, body {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center center;
+  object-position: left center;
   display: block;
+  filter: brightness(1.03) contrast(1.02) saturate(1.05);
 }
 
 .dm-mineral-hero-scrim {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background: linear-gradient(
-    95deg,
-    rgba(24, 30, 39, 0.84) 0%,
-    rgba(24, 30, 39, 0.62) 48%,
-    rgba(24, 30, 39, 0.24) 100%
-  );
+  display: none;
 }
 
 .dm-hero-carousel-dots {
@@ -7930,6 +7924,10 @@ html, body {
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.32);
+  backdrop-filter: blur(4px);
 }
 
 .dm-hero-carousel-dot {
@@ -7938,13 +7936,13 @@ html, body {
   padding: 0;
   border: none;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.42);
+  background: rgba(255, 255, 255, 0.52);
   cursor: pointer;
   transition: width 0.28s ease, background-color 0.28s ease;
 }
 
 .dm-hero-carousel-dot:hover {
-  background: rgba(255, 255, 255, 0.78);
+  background: rgba(255, 255, 255, 0.85);
 }
 
 .dm-hero-carousel-dot.is-active {
@@ -7961,31 +7959,51 @@ html, body {
   position: relative;
   z-index: 2;
   max-width: 760px;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  box-shadow: none;
 }
 
 .dm-mineral-hero-kicker {
   display: inline-block;
-  font: 500 0.75rem var(--mono);
-  letter-spacing: 0.14em;
+  font: 800 0.76rem var(--mono);
+  letter-spacing: 0.13em;
   text-transform: uppercase;
-  color: #E9DDC9;
-  margin-bottom: 1.15rem;
+  color: #0E3261;
+  margin-bottom: 0.65rem;
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.96),
+    0 0 10px rgba(255, 255, 255, 0.96),
+    0 0 22px rgba(255, 255, 255, 0.85);
 }
 
 .dm-mineral-hero-title {
-  font: 700 clamp(2.3rem, 4.4vw, 3.85rem)/1.06 var(--serif);
+  font: 800 clamp(2rem, 3.8vw, 3.45rem)/1.05 var(--serif);
   letter-spacing: -0.02em;
-  color: #FFFFFF;
-  margin: 0 0 1.25rem;
+  color: #0A1F3D;
+  margin: 0 0 0.8rem;
   text-wrap: balance;
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.96),
+    0 0 14px rgba(255, 255, 255, 0.96),
+    0 0 28px rgba(255, 255, 255, 0.85);
 }
 
 .dm-mineral-hero-lead {
-  font-size: clamp(1.02rem, 1.45vw, 1.2rem);
-  line-height: 1.6;
-  color: rgba(255, 255, 255, 0.9);
-  margin: 0 0 2rem;
-  max-width: 54ch;
+  font-size: clamp(0.98rem, 1.35vw, 1.15rem);
+  line-height: 1.5;
+  color: #0F172A;
+  font-weight: 600;
+  margin: 0 0 1.35rem;
+  max-width: 52ch;
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.96),
+    0 0 12px rgba(255, 255, 255, 0.96),
+    0 0 24px rgba(255, 255, 255, 0.85);
 }
 
 .dm-mineral-hero-actions {
@@ -8006,6 +8024,7 @@ html, body {
   border-radius: 4px;
   font-size: 0.88rem;
   font-weight: 700;
+  box-shadow: 0 4px 14px rgba(18, 62, 112, 0.22);
   transition: background-color 0.18s ease, border-color 0.18s ease;
 }
 
@@ -8020,19 +8039,20 @@ html, body {
   align-items: center;
   justify-content: center;
   padding: 0.9rem 1.75rem;
-  background: #FFFFFF;
-  color: #252F3D;
-  border: 1px solid #FFFFFF;
+  background: rgba(255, 255, 255, 0.94);
+  color: #123E70;
+  border: 1.5px solid #123E70;
   border-radius: 4px;
   font-size: 0.88rem;
   font-weight: 700;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
   transition: background-color 0.18s ease, color 0.18s ease;
 }
 
 .dm-hero-btn-secondary:hover {
-  background: #E9DDC9;
-  border-color: #E9DDC9;
-  color: #252F3D;
+  background: #123E70;
+  border-color: #123E70;
+  color: #FFFFFF;
 }
 
 .dm-hero-btn-video {
@@ -8040,20 +8060,21 @@ html, body {
   align-items: center;
   gap: 0.45rem;
   padding: 0.88rem 1.25rem;
-  background: rgba(255, 255, 255, 0.12);
-  color: #FFFFFF;
-  border: 1px solid rgba(233, 221, 201, 0.55);
+  background: rgba(255, 255, 255, 0.92);
+  color: #123E70;
+  border: 1.5px solid #123E70;
   border-radius: 4px;
   font-size: 0.82rem;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
-  backdrop-filter: blur(4px);
-  transition: background-color 0.18s ease, border-color 0.18s ease;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
 }
 
 .dm-hero-btn-video:hover {
-  background: rgba(255, 255, 255, 0.22);
-  border-color: #FFFFFF;
+  background: #123E70;
+  border-color: #123E70;
+  color: #FFFFFF;
 }
 
 /* Quiet Factual Benchmark Strip Under Hero */
@@ -8362,6 +8383,23 @@ html, body {
   grid-template-columns: 1fr 1.05fr;
   gap: 3rem;
   align-items: start;
+}
+
+.dm-ops-fullbleed-banner {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 0 2.5rem;
+  background: #FFFFFF;
+  border-top: 1px solid #E2E5E9;
+  border-bottom: 1px solid #E2E5E9;
+  overflow: hidden;
+}
+
+.dm-ops-fullbleed-banner img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
 }
 
 .dm-ops-photo-row {
@@ -8733,11 +8771,30 @@ html, body {
   }
 }
 
-@media (max-width: 680px) {
+@media (max-width: 860px) {
   .dm-mineral-hero {
-    min-height: 480px;
-    padding: 4rem 0 3.75rem !important;
+    aspect-ratio: auto;
+    min-height: 0;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0 0 2rem !important;
   }
+  .dm-mineral-hero-media {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    aspect-ratio: 3 / 1;
+  }
+  .dm-hero-carousel-dots {
+    top: calc(33.333vw - 1.85rem);
+    bottom: auto;
+  }
+  .dm-mineral-hero-inner {
+    padding-top: 1.5rem;
+  }
+}
+
+@media (max-width: 680px) {
   .dm-benchmark-grid,
   .dm-industry-grid,
   .dm-ops-grid,
