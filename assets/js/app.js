@@ -2236,7 +2236,40 @@
       });
     }
 
-    // FULLSCREEN THEATER CONTROLLER
+    // FULLSCREEN THEATER CONTROLLER (Zero-Buffer Fast-Start + Idle Background Blob Cache)
+    const rootPath = document.body.getAttribute('data-root') || '.';
+    const overviewVideoSrc = `${rootPath}/assets/video/deepali-minerals-overview.mp4?v=20261228_fast`;
+    const overviewPosterSrc = `${rootPath}/assets/video/deepali-minerals-overview-poster.jpg`;
+    let cachedOverviewBlobUrl = null;
+    let overviewPrefetchStarted = false;
+
+    const startBackgroundVideoCache = () => {
+      if (overviewPrefetchStarted || cachedOverviewBlobUrl) return;
+      overviewPrefetchStarted = true;
+      fetch(overviewVideoSrc, { cache: 'force-cache' })
+        .then((res) => (res.ok ? res.blob() : null))
+        .then((blob) => {
+          if (!blob) return;
+          cachedOverviewBlobUrl = URL.createObjectURL(blob);
+          const existingPlayer = document.querySelector('#hero-fullscreen-theater .video-theater-player');
+          if (existingPlayer && existingPlayer.paused && existingPlayer.currentTime === 0) {
+            existingPlayer.src = cachedOverviewBlobUrl;
+            existingPlayer.load();
+          }
+        })
+        .catch(() => {});
+    };
+
+    const scheduleIdlePrefetch = () => {
+      const trigger = () => setTimeout(startBackgroundVideoCache, 900);
+      if (document.readyState === 'complete') {
+        trigger();
+      } else {
+        window.addEventListener('load', trigger, { once: true });
+      }
+    };
+    scheduleIdlePrefetch();
+
     const ensureTheater = () => {
       let theaterEl = document.querySelector('#hero-fullscreen-theater');
       if (!theaterEl) {
@@ -2247,9 +2280,7 @@
         theaterEl.setAttribute('aria-modal', 'true');
         theaterEl.setAttribute('aria-label', 'Deepali Minerals Overview Video');
 
-        const rootPath = document.body.getAttribute('data-root') || '.';
-        const videoSrc = `${rootPath}/assets/video/deepali-minerals-overview.mp4`;
-        const posterSrc = `${rootPath}/assets/video/deepali-minerals-overview-poster.jpg`;
+        const activeSrc = cachedOverviewBlobUrl || overviewVideoSrc;
 
         theaterEl.innerHTML = `
           <div class="video-theater-header">
@@ -2265,9 +2296,7 @@
             </button>
           </div>
           <div class="video-theater-body">
-            <video class="video-theater-player" controls playsinline preload="auto" poster="${posterSrc}">
-              <source src="${videoSrc}" type="video/mp4" />
-            </video>
+            <video class="video-theater-player" controls playsinline preload="auto" poster="${overviewPosterSrc}" src="${activeSrc}"></video>
           </div>
           <div class="video-theater-footer">
             <div>Industrial Minerals &middot; Pulverized Powders</div>
@@ -2300,9 +2329,14 @@
       const theaterEl = ensureTheater();
       const theaterVideo = theaterEl.querySelector('.video-theater-player');
       if (theaterVideo) {
-        try {
-          theaterVideo.currentTime = video ? (video.currentTime || 0) : 0;
-        } catch (_) {}
+        if (cachedOverviewBlobUrl && theaterVideo.getAttribute('src') !== cachedOverviewBlobUrl) {
+          theaterVideo.src = cachedOverviewBlobUrl;
+        }
+        if (video && video.currentTime > 0 && theaterVideo.readyState >= 1) {
+          try {
+            theaterVideo.currentTime = video.currentTime;
+          } catch (_) {}
+        }
         theaterVideo.muted = false;
         theaterVideo.volume = 1.0;
         const playPromise = theaterVideo.play();
@@ -2334,9 +2368,14 @@
     };
 
     fullscreenTriggers.forEach(btn => {
-      // Pre-warm fast-start stream metadata/initial frames on hover or focus so playback starts instantly
-      btn.addEventListener('pointerenter', () => ensureTheater(), { once: true });
-      btn.addEventListener('focus', () => ensureTheater(), { once: true });
+      btn.addEventListener('pointerenter', () => {
+        startBackgroundVideoCache();
+        ensureTheater();
+      }, { once: true });
+      btn.addEventListener('focus', () => {
+        startBackgroundVideoCache();
+        ensureTheater();
+      }, { once: true });
       btn.addEventListener('click', (e) => {
         e.preventDefault();
         e.stopPropagation();
