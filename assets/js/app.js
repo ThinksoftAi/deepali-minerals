@@ -1453,55 +1453,56 @@
           <div class="dm-hero-carousel-track" data-hero-carousel-track>
             <div class="dm-hero-carousel-slide">
               <img
-                src="${root}/assets/images/hero/hero-banner-1-paints.png"
+                src="${root}/assets/images/hero/hero-banner-1-paints.webp"
                 alt="Deepali Minerals — Industrial Minerals for Paints, Coatings and Pigments"
                 class="dm-mineral-hero-img"
                 loading="eager"
+                fetchpriority="high"
                 decoding="async"
               />
             </div>
             <div class="dm-hero-carousel-slide">
               <img
-                src="${root}/assets/images/hero/hero-banner-2-ceramics.png"
+                src="${root}/assets/images/hero/hero-banner-2-ceramics.webp"
                 alt="Deepali Minerals — Industrial Minerals for Ceramics, Tiles and Sanitaryware"
                 class="dm-mineral-hero-img"
-                loading="eager"
+                loading="lazy"
                 decoding="async"
               />
             </div>
             <div class="dm-hero-carousel-slide">
               <img
-                src="${root}/assets/images/hero/hero-banner-3-agriculture.png"
+                src="${root}/assets/images/hero/hero-banner-3-agriculture.webp"
                 alt="Deepali Minerals — Mineral-Enriched Agricultural and Industrial Solutions"
                 class="dm-mineral-hero-img"
-                loading="eager"
+                loading="lazy"
                 decoding="async"
               />
             </div>
             <div class="dm-hero-carousel-slide">
               <img
-                src="${root}/assets/images/hero/hero-banner-4-polymers.png"
+                src="${root}/assets/images/hero/hero-banner-4-polymers.webp"
                 alt="Deepali Minerals — Industrial Minerals for Plastics, Polymers and Masterbatch"
                 class="dm-mineral-hero-img"
-                loading="eager"
+                loading="lazy"
                 decoding="async"
               />
             </div>
             <div class="dm-hero-carousel-slide">
               <img
-                src="${root}/assets/images/hero/hero-banner-5-construction.png"
+                src="${root}/assets/images/hero/hero-banner-5-construction.webp"
                 alt="Deepali Minerals — Industrial Minerals for Construction and Building Materials"
                 class="dm-mineral-hero-img"
-                loading="eager"
+                loading="lazy"
                 decoding="async"
               />
             </div>
             <div class="dm-hero-carousel-slide" aria-hidden="true">
               <img
-                src="${root}/assets/images/hero/hero-banner-1-paints.png"
+                src="${root}/assets/images/hero/hero-banner-1-paints.webp"
                 alt=""
                 class="dm-mineral-hero-img"
-                loading="eager"
+                loading="lazy"
                 decoding="async"
               />
             </div>
@@ -2236,9 +2237,10 @@
       });
     }
 
-    // FULLSCREEN THEATER CONTROLLER (Single Native Pre-Buffered Stream — Zero Cache Lock)
+    // FULLSCREEN THEATER CONTROLLER (Dual-Codec VP9 WebM + H.264 MP4 Native Pre-Buffered Stream)
     const rootPath = document.body.getAttribute('data-root') || '.';
-    const overviewVideoSrc = `${rootPath}/assets/video/deepali-minerals-overview.mp4?v=20261228_3mb`;
+    const overviewWebmSrc = `${rootPath}/assets/video/deepali-minerals-overview.webm?v=20261228_v4`;
+    const overviewMp4Src = `${rootPath}/assets/video/deepali-minerals-overview.mp4?v=20261228_v4`;
     const overviewPosterSrc = `${rootPath}/assets/video/deepali-minerals-overview-poster.jpg`;
 
     const ensureTheater = () => {
@@ -2265,7 +2267,10 @@
             </button>
           </div>
           <div class="video-theater-body">
-            <video class="video-theater-player" controls playsinline preload="auto" poster="${overviewPosterSrc}" src="${overviewVideoSrc}"></video>
+            <video class="video-theater-player" controls playsinline preload="auto" poster="${overviewPosterSrc}">
+              <source src="${overviewWebmSrc}" type="video/webm" />
+              <source src="${overviewMp4Src}" type="video/mp4" />
+            </video>
           </div>
           <div class="video-theater-footer">
             <div>Industrial Minerals &middot; Pulverized Powders</div>
@@ -2292,9 +2297,9 @@
       return theaterEl;
     };
 
-    // Let the browser natively pre-buffer the compact 3.5 MB fast-start stream once page load settles
+    // Let the browser natively pre-buffer the ultra-light stream once initial hero paints
     const scheduleNativePrebuffer = () => {
-      const init = () => setTimeout(() => ensureTheater(), 1200);
+      const init = () => setTimeout(() => ensureTheater(), 600);
       if (document.readyState === 'complete') {
         init();
       } else {
