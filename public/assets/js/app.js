@@ -2236,39 +2236,10 @@
       });
     }
 
-    // FULLSCREEN THEATER CONTROLLER (Zero-Buffer Fast-Start + Idle Background Blob Cache)
+    // FULLSCREEN THEATER CONTROLLER (Single Native Pre-Buffered Stream — Zero Cache Lock)
     const rootPath = document.body.getAttribute('data-root') || '.';
-    const overviewVideoSrc = `${rootPath}/assets/video/deepali-minerals-overview.mp4?v=20261228_fast`;
+    const overviewVideoSrc = `${rootPath}/assets/video/deepali-minerals-overview.mp4?v=20261228_3mb`;
     const overviewPosterSrc = `${rootPath}/assets/video/deepali-minerals-overview-poster.jpg`;
-    let cachedOverviewBlobUrl = null;
-    let overviewPrefetchStarted = false;
-
-    const startBackgroundVideoCache = () => {
-      if (overviewPrefetchStarted || cachedOverviewBlobUrl) return;
-      overviewPrefetchStarted = true;
-      fetch(overviewVideoSrc, { cache: 'force-cache' })
-        .then((res) => (res.ok ? res.blob() : null))
-        .then((blob) => {
-          if (!blob) return;
-          cachedOverviewBlobUrl = URL.createObjectURL(blob);
-          const existingPlayer = document.querySelector('#hero-fullscreen-theater .video-theater-player');
-          if (existingPlayer && existingPlayer.paused && existingPlayer.currentTime === 0) {
-            existingPlayer.src = cachedOverviewBlobUrl;
-            existingPlayer.load();
-          }
-        })
-        .catch(() => {});
-    };
-
-    const scheduleIdlePrefetch = () => {
-      const trigger = () => setTimeout(startBackgroundVideoCache, 900);
-      if (document.readyState === 'complete') {
-        trigger();
-      } else {
-        window.addEventListener('load', trigger, { once: true });
-      }
-    };
-    scheduleIdlePrefetch();
 
     const ensureTheater = () => {
       let theaterEl = document.querySelector('#hero-fullscreen-theater');
@@ -2279,8 +2250,6 @@
         theaterEl.setAttribute('role', 'dialog');
         theaterEl.setAttribute('aria-modal', 'true');
         theaterEl.setAttribute('aria-label', 'Deepali Minerals Overview Video');
-
-        const activeSrc = cachedOverviewBlobUrl || overviewVideoSrc;
 
         theaterEl.innerHTML = `
           <div class="video-theater-header">
@@ -2296,7 +2265,7 @@
             </button>
           </div>
           <div class="video-theater-body">
-            <video class="video-theater-player" controls playsinline preload="auto" poster="${overviewPosterSrc}" src="${activeSrc}"></video>
+            <video class="video-theater-player" controls playsinline preload="auto" poster="${overviewPosterSrc}" src="${overviewVideoSrc}"></video>
           </div>
           <div class="video-theater-footer">
             <div>Industrial Minerals &middot; Pulverized Powders</div>
@@ -2323,20 +2292,23 @@
       return theaterEl;
     };
 
+    // Let the browser natively pre-buffer the compact 3.5 MB fast-start stream once page load settles
+    const scheduleNativePrebuffer = () => {
+      const init = () => setTimeout(() => ensureTheater(), 1200);
+      if (document.readyState === 'complete') {
+        init();
+      } else {
+        window.addEventListener('load', init, { once: true });
+      }
+    };
+    scheduleNativePrebuffer();
+
     const openTheater = () => {
       if (video) enableSound();
 
       const theaterEl = ensureTheater();
       const theaterVideo = theaterEl.querySelector('.video-theater-player');
       if (theaterVideo) {
-        if (cachedOverviewBlobUrl && theaterVideo.getAttribute('src') !== cachedOverviewBlobUrl) {
-          theaterVideo.src = cachedOverviewBlobUrl;
-        }
-        if (video && video.currentTime > 0 && theaterVideo.readyState >= 1) {
-          try {
-            theaterVideo.currentTime = video.currentTime;
-          } catch (_) {}
-        }
         theaterVideo.muted = false;
         theaterVideo.volume = 1.0;
         const playPromise = theaterVideo.play();
@@ -2352,11 +2324,6 @@
       if (theaterEl) {
         const theaterVideo = theaterEl.querySelector('.video-theater-player');
         if (theaterVideo) {
-          if (video) {
-            try {
-              video.currentTime = theaterVideo.currentTime || 0;
-            } catch (_) {}
-          }
           theaterVideo.pause();
         }
         theaterEl.classList.remove('is-open');
@@ -2368,14 +2335,8 @@
     };
 
     fullscreenTriggers.forEach(btn => {
-      btn.addEventListener('pointerenter', () => {
-        startBackgroundVideoCache();
-        ensureTheater();
-      }, { once: true });
-      btn.addEventListener('focus', () => {
-        startBackgroundVideoCache();
-        ensureTheater();
-      }, { once: true });
+      btn.addEventListener('pointerenter', () => ensureTheater(), { once: true });
+      btn.addEventListener('focus', () => ensureTheater(), { once: true });
       btn.addEventListener('click', (e) => {
         e.preventDefault();
         e.stopPropagation();
