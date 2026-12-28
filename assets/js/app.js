@@ -1738,7 +1738,7 @@
         <!-- Single Unified Full-Width Operations & Capabilities Banner -->
         <div class="dm-ops-fullbleed-banner">
           <img
-            src="${root}/assets/images/brand/operations-unified-banner-v3.jpg"
+            src="${root}/assets/images/brand/operations-unified-banner-v4.jpg"
             alt="Deepali Minerals Operations &amp; Capabilities — Corporate Office at Lawrence Road &amp; Dispatch Hub at Mundka, New Delhi: Sourcing, Warehousing, Branded Packaging, Documentation, and Dispatch"
             loading="lazy"
             decoding="async"
