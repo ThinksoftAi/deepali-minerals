@@ -1753,7 +1753,6 @@
               <span class="dm-ops-step">01 / SOURCING</span>
               <h3>Material Sourcing</h3>
               <ul class="dm-bullet-list dm-bullet-list--compact">
-                <li>Upstream partnerships across Rajasthan and Gujarat mineral regions.</li>
                 <li>Selection aligned with required mineral composition and grade.</li>
                 <li>Multi-source availability for continuity of industrial supply.</li>
               </ul>
